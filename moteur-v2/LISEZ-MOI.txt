@@ -1,0 +1,94 @@
+CORAN INTERACTIF — MOTEUR CENTRAL V2.2
+=======================================
+
+FONCTIONNEMENT GÉNÉRAL
+- Une page centrale index.html.
+- Le catalogue catalogue.json déclare les sourates disponibles.
+- Chaque sourate possède son fichier indépendant dans data/.
+- Le moteur charge les données de la sourate sélectionnée.
+- Les commandes audio sont communes à toutes les sourates.
+- Le service worker met en cache l'interface, les données et les pistes audio.
+
+CONTENU D'UNE VIGNETTE
+Chaque vignette correspond à un verset et peut contenir :
+- le texte arabe vérifié ;
+- la transcription phonétique ;
+- la traduction française ;
+- l'illustration associée.
+
+L'organisation pédagogique peut regrouper les versets en séquences cohérentes,
+par exemple par groupes de trois ou quatre lorsque le sens le justifie.
+Ces regroupements pédagogiques ne changent ni l'ordre des versets ni la règle
+de sélection audio.
+
+SÉLECTION DES VERSETS — RÈGLE STRICTEMENT CONTIGUË
+La sélection forme toujours un intervalle entier [a,b] :
+  S = { n ∈ ℕ | a ≤ n ≤ b }
+  |S| = b - a + 1
+
+Tous les versets compris entre les deux bornes sont inclus. Aucun trou n'est
+possible. Exemple : toucher les vignettes 1 et 3 conduit à sélectionner 1, 2
+et 3. Sélectionner les bornes 2 et 5 inclut 2, 3, 4 et 5.
+
+Comportement tactile implémenté :
+- première touche : sélectionne un verset ;
+- toucher avant la plage : étend la borne de début ;
+- toucher après la plage : étend la borne de fin ;
+- toucher la première borne : avance la borne de début ;
+- toucher la dernière borne : recule la borne de fin ;
+- toucher un verset intérieur : recentre la sélection sur ce seul verset ;
+- retoucher l'unique verset sélectionné : vide la sélection.
+
+RÉPÉTITION CYCLIQUE DE LA SÉLECTION
+Le bouton « Répéter » fonctionne par pressions successives :
+- première pression : 1 répétition ;
+- deuxième pression : 2 répétitions ;
+- puis 3, 4, 5, 6, 7, 8, 9 et 10 ;
+- onzième pression : retour à 1.
+
+Formule :
+  R_suivant = (R_actuel mod 10) + 1
+
+Le nombre affiché sur le bouton est le nombre de répétitions appliqué à toute
+la plage sélectionnée. Le compteur ne modifie jamais les bornes de sélection.
+La commande « Lire la sélection » lance la plage entière dans l'ordre des
+versets, autant de fois que le compteur l'indique.
+
+AUDIO
+- Deux choix de récitant sont prévus : Al-Husary et Al-Afasy.
+- Les pistes sont appelées individuellement par verset.
+- Les modes d'enchaînement fluide et pause pédagogique sont disponibles.
+- La présence d'une URL audio ne constitue pas une validation sonore : les
+  pistes doivent être testées sur l'appareil cible.
+- Le découpage automatique d'un enregistrement intégral n'est pas implémenté.
+
+HORS CONNEXION
+- Hébergement HTTPS requis, par exemple GitHub Pages.
+- Choisir une sourate puis utiliser « Télécharger hors ligne ».
+- Le moteur met en cache les fichiers de l'interface, les données de la sourate
+  et les pistes audio des deux récitants disponibles pour cette sourate.
+- Tester ensuite en coupant réellement la connexion.
+- Le comportement dépend du stockage autorisé par Safari et de la disponibilité
+  des ressources distantes. Le fonctionnement hors ligne sur iPhone n'est pas
+  déclaré validé avant un essai réel.
+
+AJOUTER UNE SOURATE
+1. Créer un fichier data/NUMERO.json à partir de TEMPLATE-nouvelle-sourate.json.
+2. Ajouter les versets et leurs contenus vérifiés.
+3. Ajouter les illustrations dans assets/.
+4. Renseigner les chemins des ressources dans le JSON.
+5. Ajouter l'entrée correspondante dans catalogue.json.
+6. Publier les nouveaux fichiers sur GitHub Pages.
+Le catalogue est la liste de référence : GitHub Pages ne découvre pas
+automatiquement les dossiers du dépôt.
+
+CONTENU DE CETTE ARCHIVE
+- Sourate 100 et sourate 101.
+- Moteur central et catalogue.
+- Sélection strictement contiguë.
+- Compteur cyclique de répétition de 1 à 10.
+- Téléchargement hors ligne prévu, à valider sur appareil réel.
+
+CONSERVATION
+Installer d'abord cette archive dans un dossier de test distinct. Ne remplacez
+pas votre installation GitHub actuelle avant validation.

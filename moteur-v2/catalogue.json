@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "surahs": [
+    {
+      "number": 100,
+      "name": "Al-ʿĀdiyāt",
+      "title": "Les coursiers",
+      "data": "./data/100.json"
+    },
+    {
+      "number": 101,
+      "name": "Al-Qāriʿa",
+      "title": "La Calamité",
+      "data": "./data/101.json"
+    }
+  ]
+}
