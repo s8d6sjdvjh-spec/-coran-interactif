@@ -1,1 +1,53 @@
-Moteur Coran V2.2
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c35">
+<title>Coran interactif</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+  <div class="arabic" id="surahArabic" lang="ar" dir="rtl">سُورَةُ الْقُرْآنِ</div>
+  <h1 id="surahTitle">Coran interactif</h1>
+  <p id="surahSubtitle">Choisissez une sourate pour commencer.</p>
+</header>
+
+<section class="toolbar" aria-label="Commandes de lecture">
+  <label class="btn">Sourate
+    <select id="surahSelect" aria-label="Choisir une sourate"></select>
+  </label>
+  <label class="btn">Récitant
+    <select id="reciterSelect">
+      <option value="husary">Al-Husary</option>
+      <option value="alafasy">Al-Afasy</option>
+    </select>
+  </label>
+  <label class="btn">Enchaînement
+    <select id="transitionMode">
+      <option value="pause">Pause pédagogique</option>
+      <option value="fluid">Mode fluide</option>
+    </select>
+  </label>
+  <button class="btn primary" id="playAll">▶ Sourate entière</button>
+  <button class="btn primary" id="playSelected">▶ Lire la sélection</button>
+  <button class="btn" id="repeatButton" aria-label="Répéter la sélection 1 fois. Touchez pour passer à 2 fois.">Répéter ×1</button>
+  <button class="btn" id="stop">■ Arrêter</button>
+  <button class="btn" id="clear">Effacer la sélection</button>
+  <button class="btn primary" id="downloadOffline">⬇ Télécharger hors ligne</button>
+</section>
+<div class="status" id="offlineStatus" role="status" aria-live="polite">Initialisation du mode hors ligne…</div>
+<div class="status" id="selectionInfo">Aucune sélection</div>
+<div class="status" id="status">Touchez une vignette pour définir ou ajuster une plage continue. Aucun verset intermédiaire ne peut être omis.</div>
+
+<section id="posterWrap" hidden><img id="poster" class="poster" alt="Planche pédagogique de la sourate"></section>
+<section class="grid" id="verseGrid" aria-label="Versets de la sourate"></section>
+<p class="help">Sélection strictement contiguë : tous les versets compris entre la première et la dernière borne sont inclus, sans trou. Toucher une vignette extérieure étend la plage ; toucher une borne la resserre ; toucher un verset intérieur recentre la sélection sur ce seul verset. Le bouton « Répéter » fait défiler le nombre de répétitions de 1 à 10, puis revient à 1. Le nombre choisi s'applique à toute la plage sélectionnée. Les contenus restent séparés par sourate dans le catalogue. Le téléchargement hors ligne concerne la sourate sélectionnée et les deux récitants.</p>
+</main>
+<audio id="audio" preload="none" playsinline></audio>
+<script src="./app.js"></script>
+</body>
+</html>
