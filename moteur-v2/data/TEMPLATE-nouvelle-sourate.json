@@ -1,0 +1,19 @@
+{
+  "number": 102,
+  "name": "Nom translittéré",
+  "title": "Titre français",
+  "basmala": "سُورَةُ ...",
+  "verses": [
+    {
+      "ar": "TEXTE ARABE VÉRIFIÉ",
+      "phon": "Transcription phonétique vérifiée",
+      "fr": "Traduction française vérifiée"
+    }
+  ],
+  "poster": "./assets/102-planche.png",
+  "images": [],
+  "audio": {
+    "husary": "https://everyayah.com/data/Husary_128kbps/",
+    "alafasy": "https://everyayah.com/data/Alafasy_128kbps/"
+  }
+}
