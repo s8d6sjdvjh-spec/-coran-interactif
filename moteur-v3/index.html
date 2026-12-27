@@ -1,11 +1,35 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#dce8f0"><title>Coran interactif — V3</title><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css"></head>
-<body><main class="app-shell">
-<header class="topbar"><div class="brand"><span class="brand-mark">۞</span><div><p class="eyebrow">CORAN INTERACTIF</p><h1>Étude & mémorisation</h1></div></div><section class="surah-switcher"><div class="surah-names"><div class="surah-ar" id="surahArabic" lang="ar" dir="rtl">الشمس</div><div class="surah-fr"><span id="surahNumber">91</span> — <span id="surahFrench">Le Soleil</span></div><div class="surah-translit" id="surahTranslit">Ash-Shams</div></div><div class="surah-arrows"><button disabled aria-label="Sourate précédente">⌃</button><button disabled aria-label="Sourate suivante">⌄</button></div></section></header>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dce8ee"><title>Coran interactif — Ash-Shams</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="app-shell">
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">۞</span><div><p class="eyebrow">CORAN INTERACTIF</p><h1>Lecture, étude & mémorisation</h1></div></div>
+  <section class="surah-switcher" aria-label="Sourate étudiée"><div class="surah-names"><div class="surah-ar" id="surahArabic" lang="ar" dir="rtl">الشمس</div><div class="surah-fr"><span id="surahNumber">91</span> — <span id="surahFrench">Le Soleil</span></div><div class="surah-translit" id="surahTranslit">Ash-Shams</div></div><div class="surah-arrows" aria-hidden="true"><span>⌃</span><span>⌄</span></div></section>
+</header>
 <section class="test-warning"><strong>PHASE TEST — AVERTISSEMENT</strong><p>Cette planche est une ébauche de conception. Elle ne constitue pas la reproduction d'une sourate. Elle sert uniquement d'appui visuel pour concevoir la future mise en page. Le texte sacré reste la référence absolue.</p></section>
-<section class="audio-console"><div class="console-title"><span class="console-rosette">۞</span><div><p class="eyebrow">CENTRE DE LECTURE</p><strong>Panneau de contrôle audio</strong></div></div><div class="console-controls"><label>Récitant<select id="reciterSelect"><option value="husary">Mahmoud Khalil Al-Husary</option><option value="afasy">Mishary Rashid Al-Afasy</option></select></label><label>Répétitions<select id="repeatCount"><option value="1">1 fois</option><option value="2">2 fois</option><option value="3">3 fois</option><option value="4">4 fois</option><option value="5">5 fois</option><option value="6">6 fois</option><option value="7">7 fois</option><option value="8">8 fois</option><option value="9">9 fois</option><option value="10">10 fois</option></select></label><button id="playSelection" class="primary-control" disabled>▶ Lire la sélection</button><button id="pauseAudio" class="control-button">Ⅱ Pause / Reprendre</button><button id="stopAudio" class="control-button">■ Arrêter</button><button id="clearSelection" class="control-button">Effacer sélection</button><button id="downloadSelection" class="control-button" disabled>↓ Télécharger la sélection</button></div><div class="console-status"><span id="selectionCount">0 verset(s)</span><span id="audioStatus" aria-live="polite">Choisissez une plage de versets pour commencer.</span></div></section>
-<section class="toolbar"><button id="structureToggle" class="control-button" aria-expanded="false">Structure pédagogique</button><span>Les sélections sont contiguës et respectent l'ordre des versets.</span></section>
-<section id="pedagogicalStructure" class="structure-panel" hidden><h2>Organisation pédagogique de la sourate</h2><div id="structureContent" class="structure-grid"></div></section>
+<section class="audio-console" aria-label="Panneau de contrôle audio">
+  <div class="console-title"><span class="console-rosette" aria-hidden="true">۞</span><div><p class="eyebrow">CENTRE DE LECTURE</p><h2>Panneau de contrôle audio</h2></div></div>
+  <div class="console-controls">
+    <label class="reciter-field">Récitant<select id="reciterSelect"><option value="husary">Mahmoud Khalil Al-Husary</option><option value="afasy">Mishary Rashid Al-Afasy</option></select></label>
+    <div class="repeat-field"><span class="field-label">Répétitions</span><div class="repeat-stepper"><button id="repeatDown" class="glass-step" type="button" aria-label="Diminuer les répétitions">−</button><button id="repeatCount" class="repeat-value" type="button" aria-label="Nombre de répétitions : 1. Toucher pour augmenter">1 <small>fois</small></button><button id="repeatUp" class="glass-step" type="button" aria-label="Augmenter les répétitions">+</button></div></div>
+    <button id="playSelection" class="glass-button glass-primary" disabled><span>▶</span> Lire la sélection</button>
+    <button id="pauseAudio" class="glass-button">Ⅱ <span>Pause / Reprendre</span></button>
+    <button id="stopAudio" class="glass-button">■ <span>Arrêter</span></button>
+    <button id="clearSelection" class="glass-button">× <span>Effacer la sélection</span></button>
+    <button id="downloadSelection" class="glass-button" disabled>↓ <span>Télécharger</span></button>
+  </div>
+  <div class="console-status"><strong id="selectionCount">0 verset(s)</strong><span id="audioStatus" aria-live="polite">Choisissez une plage de versets pour commencer.</span><span class="cycle-indicator" id="cycleIndicator">1 cycle</span></div>
+</section>
+<section class="toolbar"><button id="structureToggle" class="text-control" aria-expanded="false">Structure pédagogique <span>＋</span></button><span>La sélection reste contiguë et respecte l'ordre des versets.</span></section>
+<section id="pedagogicalStructure" class="structure-panel" hidden><h2>Architecture pédagogique de la sourate</h2><div id="structureContent" class="structure-grid"></div></section>
 <section class="board-heading"><div><p class="eyebrow">PLANCHE PÉDAGOGIQUE</p><h2 id="boardTitle">Ash-Shams — Sourate 91</h2><p id="boardMeta">Chargement des données…</p></div><div class="board-counter"><span id="verseCount">15</span><small>versets</small></div></section>
-<section id="loadError" class="load-error" hidden role="alert"></section><section id="verses" class="verse-list" aria-label="Versets de la sourate"></section>
-<footer class="footer"><span>Prototype V3 · Deux récitations · Données séparées de l'interface</span><span id="dataStatus">Initialisation…</span></footer></main><script src="./app.js" defer></script></body></html>
+<section id="loadError" class="load-error" hidden role="alert"></section>
+<section id="verses" class="verse-list" aria-label="Versets de la sourate"></section>
+<footer class="footer"><span>Prototype V3 · Deux récitations · Données séparées de l'interface</span><span id="dataStatus">Initialisation…</span></footer>
+</main><script src="./app.js" defer></script>
+</body></html>
