@@ -1,4 +1,4 @@
-const CACHE_VERSION="coran-v3-ash-shams-4";
+const CACHE_VERSION="coran-v3-ash-shams-5";
 const ASSETS=[
  "./","./index.html","./app.js","./style.css","./manifest.webmanifest",
  "./data/surahs/091/091-index.json",
