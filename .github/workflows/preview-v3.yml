@@ -1,0 +1,38 @@
+name: Preview V3 — Coran interactif
+
+on:
+  push:
+    branches:
+      - prototype-v3-isolee
+    paths:
+      - "moteur-v3/**"
+      - ".github/workflows/preview-v3.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-preview-v3
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer la branche de prévisualisation
+        uses: actions/checkout@v4
+      - name: Configurer GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Préparer uniquement le moteur V3
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: moteur-v3
+      - name: Publier la prévisualisation
+        id: deployment
+        uses: actions/deploy-pages@v4
