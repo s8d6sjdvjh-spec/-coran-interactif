@@ -21,3 +21,29 @@
 @media(max-width:390px){.brand h1{font-size:16px}.surah-switcher{min-width:140px}.verse-zone{padding:8px 5px}.meaning{font-size:10px}.key-expressions li,.key-expressions strong,.key-expressions span{font-size:7px}.arabic-text{font-size:15px}.translation-text,.phonetic-text{font-size:7px}.validation-chip{font-size:6px}.glass-button{font-size:9px}}
 @media(orientation:landscape) and (max-width:950px){.app-shell{padding:8px 10px 20px}.verse-card{min-height:42vh}.verse-zone{padding:8px 10px}.visual-art{min-height:0}.meaning{font-size:13px}.arabic-text{font-size:clamp(20px,3.2vw,29px)}.phonetic-text{font-size:9px}.translation-text{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Couche d'enluminure : bordures nasrides, entrelacs et papier ivoire */
+body{background-color:#dce8ee;background-image:radial-gradient(ellipse at 12% 8%,#fff9e8 0,transparent 28%),radial-gradient(ellipse at 88% 22%,#c6d9dc88 0,transparent 34%),repeating-linear-gradient(45deg,#d9e5e8 0 1px,#e6eef0 1px 3px);background-attachment:fixed}
+.app-shell{position:relative}
+.app-shell:before{content:"";position:fixed;inset:8px;pointer-events:none;z-index:0;border:1px solid #b99a6155;outline:1px solid #ffffff80;outline-offset:3px}
+.topbar,.test-warning,.audio-console,.toolbar,.structure-panel,.board-heading,.verse-list,.footer{position:relative;z-index:1}
+.verse-card{border:1px solid #a98a54;background:linear-gradient(135deg,#fffef9,#f7f0df 48%,#fffdf7);box-shadow:0 12px 28px #173d4d20,inset 0 0 0 2px #fff9e9,inset 0 0 0 4px #d7bd83,inset 0 0 0 5px #fffdf5}
+.verse-card:before{inset:7px;border:1px solid #c6a96d;outline:1px solid #e8d8b5;outline-offset:2px;background:repeating-linear-gradient(45deg,transparent 0 9px,#c6a96d12 9px 10px,transparent 10px 19px);opacity:.55}
+.verse-card:after{content:"۞";top:-11px;width:25px;height:25px;display:grid;place-items:center;border:1px solid #b99a61;border-radius:50%;background:radial-gradient(circle,#fffdf5 0 44%,#e7d5ad 46% 49%,#fffaf0 52%);box-shadow:0 0 0 3px #fffaf0;font-size:15px}
+.verse-zone{padding-top:18px;padding-bottom:18px}
+.verse-zone+.verse-zone{border-left:1px solid #c9b17e;background-image:linear-gradient(180deg,#b99a6112,#ffffff00 20%,#b99a6110)}
+.visual-zone{background:linear-gradient(145deg,#eaf1ee,#dfe9e8 55%,#f3eddd);position:relative}
+.visual-art{min-height:190px;border:3px double #b99a61;padding:3px;background:#173d4d;box-shadow:inset 0 0 0 2px #f4e4bc,0 3px 9px #173d4d22}
+.visual-art svg{filter:drop-shadow(0 1px 1px #173d4d33)}
+.visual-caption{font-family:'EB Garamond',Georgia;font-style:italic;font-size:12px;color:#516c70}
+.pedagogy-zone{background:linear-gradient(135deg,#fffdf7,#f7f0e2);position:relative}
+.pedagogy-zone:before,.text-zone:before{content:"";position:absolute;inset:8px;border:1px solid #d8c69f;pointer-events:none;opacity:.65}
+.pedagogy-zone .zone-label,.text-zone .zone-label,.visual-zone .zone-label{position:relative;display:flex;align-items:center;gap:7px}
+.pedagogy-zone .zone-label:after,.text-zone .zone-label:after,.visual-zone .zone-label:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#b99a61,transparent)}
+.text-zone{background:linear-gradient(145deg,#fffefa,#fdf8ed);position:relative}
+.arabic-text{text-shadow:0 1px #fff}
+.ayah-number{box-shadow:inset 0 0 0 3px #fffdf5,0 0 0 1px #b99a61;background:radial-gradient(circle,#fffdf7,#f1e4c8)}
+.validation-chip{background:linear-gradient(180deg,#fffefa,#f5efdf);border-color:#d2c19a}
+.audio-console{border:1px solid #a8c0b1;box-shadow:0 13px 34px #284d3b20,inset 0 1px #fff,inset 0 0 0 4px #ffffff50}
+.console-rosette{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #c5aa70;border-radius:50%;background:radial-gradient(circle,#fffdf4,#e8ddc5);box-shadow:inset 0 0 0 3px #fff}
+.structure-card{border:1px solid #c5a96f;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #eadbb9,0 4px 12px #294b5a10}
+@media(max-width:760px){.visual-art{min-height:118px}.verse-card:before{inset:5px}.verse-zone{padding-top:12px;padding-bottom:12px}.visual-caption{font-size:8px}}
