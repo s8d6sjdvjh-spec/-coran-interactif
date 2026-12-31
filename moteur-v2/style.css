@@ -47,3 +47,8 @@ select option{color:#17243a}
 .tile.selected{outline:3px solid #f3c45f;outline-offset:1px}
 .tile.active{border-color:#75c8ff;box-shadow:0 0 0 3px #75c8ff66}
 @media(max-width:650px){.grid{display:flex;gap:7px}.tile,.tilePlay{min-height:88px}.tileArt{flex-basis:37%;width:37%;height:88px}.tileText{padding:6px 43px 6px 10px}.num{right:6px;width:29px;height:29px}.verseSelector{left:6px;width:31px;height:31px}.arabic{font-size:clamp(19px,5vw,25px)}}
+
+/* Ajustement V2 : l'image suit la hauteur réelle de chaque vignette */
+.tilePlay{align-items:stretch}
+.tileArt{height:auto;min-height:100%;align-self:stretch;object-fit:cover}
+@media(max-width:650px){.tileArt{height:auto;min-height:100%}}
