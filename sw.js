@@ -1,4 +1,4 @@
-const RELEASE_VERSION = "b40ec1918fcdae54476fddf442d058bfe37bdc8d";
+const RELEASE_VERSION = "c9ceb86d1e1b2c64275ea2546a001df4c1559f56";
 const PAGE_CACHE = `mon-coran-s100-page-${RELEASE_VERSION}`;
 const AUDIO_CACHE = "mon-coran-s100-audio-v2";
 
