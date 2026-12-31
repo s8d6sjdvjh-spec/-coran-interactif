@@ -1,8 +1,21 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101c35"><title>Al-ʿĀdiyāt — Sourate 100</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101c35"><meta name="app-version" content="initial"><title>Al-ʿĀdiyāt — Sourate 100</title>
 <style>
 :root{--navy:#101c35;--gold:#d9aa48;--cream:#fff5df;--ink:#17243a;--blue:#173d79}*{box-sizing:border-box}body{margin:0;background:#0b1222;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:980px;margin:auto;padding:18px 14px 40px}.hero{text-align:center;border:2px solid var(--gold);border-radius:24px;padding:20px 14px;margin:4px auto 16px;background:linear-gradient(135deg,#142746,#081326);box-shadow:0 8px 30px #0008}.hero .arabic{font-family:"Amiri Quran","Noto Naskh Arabic",serif;font-size:clamp(27px,6vw,42px);line-height:1.8}.hero h1{font-size:clamp(20px,4vw,30px);margin:2px 0;color:#ffe0a0}.hero p{margin:4px 0 0;color:#d9e1ef}.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 18px}.btn{border:1px solid var(--gold);background:#172a49;color:#fff;border-radius:999px;padding:11px 16px;font-weight:650;font-size:14px}.btn.primary{background:#d6a443;color:#171c29}.status{text-align:center;color:#e8d5a9;font-size:13px;min-height:20px;margin:4px 0 12px}.btn:disabled{opacity:.55}.toolbar select{max-width:180px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{background:var(--cream);color:var(--ink);border:2px solid var(--gold);border-radius:17px;overflow:hidden;box-shadow:0 4px 12px #0005;cursor:pointer;min-width:0}.art{height:clamp(90px,18vw,165px);position:relative;background:#d7c49c}.art img{width:100%;height:100%;object-fit:cover;display:block}.num{position:absolute;top:7px;left:7px;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;background:#12366e;border:2px solid #ffe4a3;color:white;font-weight:800}.tiletext{padding:10px 9px 8px;text-align:center}.arabic{font-family:"Amiri Quran","Noto Naskh Arabic","Times New Roman",serif;font-size:clamp(20px,3.4vw,30px);font-weight:700;line-height:1.9;color:#111;direction:rtl;margin:0 0 2px;overflow-wrap:anywhere}.phon{font-weight:700;color:var(--blue);font-size:clamp(11px,1.8vw,15px);line-height:1.35}.translation{font-size:clamp(11px,1.7vw,14px);line-height:1.35;margin-top:3px}.pick{display:flex;justify-content:center;align-items:center;gap:5px;font-size:11px;color:#4b5360;margin-top:8px}.pick input{accent-color:#173d79}.tile.selected{outline:3px solid #f3c45f;outline-offset:1px}.foot{color:#c6cfdd;font-size:12px;line-height:1.5;margin:20px 3px}.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.dialog{width:min(560px,100%);background:var(--cream);color:var(--ink);border:2px solid var(--gold);border-radius:22px;padding:18px;max-height:90vh;overflow:auto;text-align:center}.dialog .arabic{font-size:clamp(30px,7vw,42px);margin:12px 0}.dialog .phon{font-size:16px}.dialog .translation{font-size:16px;margin:10px 0 16px}.dialog .close{float:right;background:none;border:0;font-size:25px;color:#27344a}.dialog .btn{margin:4px}.playing{background:#294f82!important;color:white!important}@media(max-width:600px){.wrap{padding:10px 8px 30px}.grid{gap:6px}.tile{border-radius:12px}.tiletext{padding:7px 5px 6px}.art{height:clamp(78px,25vw,125px)}.num{width:25px;height:25px;font-size:13px;top:5px;left:5px}.pick{font-size:10px}.hero{padding:15px 9px}.btn{padding:10px 13px;font-size:13px}}@media(max-width:370px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art{height:115px}}
-</style></head><body><main class="wrap">
+
+.update-notice{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1000;max-width:620px;margin:0 auto;padding:15px 16px;background:#fff5df;color:#17243a;border:2px solid #d9aa48;border-radius:16px;box-shadow:0 8px 28px #0008;display:none}
+.update-notice.visible{display:block}
+.update-notice strong{display:block;margin-bottom:5px;font-size:15px}
+.update-notice p{margin:0 0 11px;font-size:13px;line-height:1.45}
+.update-notice button{border:1px solid #b8862c;border-radius:999px;background:#173d79;color:#fff;padding:10px 16px;font-weight:700;font-size:14px}
+.update-notice button:disabled{opacity:.6}
+</style></head><body>
+<div class="update-notice" id="updateNotice" role="status" aria-live="polite">
+  <strong>Une mise à jour est disponible</strong>
+  <p>Une nouvelle version du site est disponible. Actualisez la page pour profiter des dernières améliorations.</p>
+  <button type="button" id="updateNow">Actualiser la page</button>
+</div>
+<main class="wrap">
 <header class="hero"><div class="arabic" lang="ar" dir="rtl">سُورَةُ الْعَادِيَاتِ</div><h1>Sourate 100 — Al-ʿĀdiyāt</h1><p>« Les Coursiers » · 11 versets</p></header>
 <div class="toolbar">
 <label class="btn" for="reciterSelect">Récitant : <select id="reciterSelect" aria-label="Choisir le récitant" style="background:transparent;color:inherit;border:0;font:inherit;font-weight:700;max-width:175px"><option value="husary">Mahmoud Khalil Al-Husary</option><option value="alafasy">Mishary Rashid Al-Afasy</option></select></label>
@@ -311,4 +324,101 @@ updateRepeatButton();
 })();
 </script>
 
+
+<script>
+(() => {
+  const pageVersion = document.querySelector('meta[name="app-version"]')?.content || "unknown";
+  const notice = document.getElementById("updateNotice");
+  const button = document.getElementById("updateNow");
+  let registration = null;
+  let updateVisible = false;
+
+  function showUpdate() {
+    updateVisible = true;
+    notice.classList.add("visible");
+  }
+
+  async function checkPublishedVersion() {
+    if (!navigator.onLine) return;
+    try {
+      const response = await fetch("./version.json?check=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) return;
+      const published = await response.json();
+      if (published.version && published.version !== pageVersion) showUpdate();
+    } catch (_) {}
+  }
+
+  async function waitForInstalledWorker(reg) {
+    if (reg.waiting) return reg.waiting;
+    const installing = reg.installing;
+    if (!installing) return null;
+    await new Promise(resolve => {
+      if (installing.state === "installed" || installing.state === "activated" || installing.state === "redundant") {
+        resolve();
+        return;
+      }
+      installing.addEventListener("statechange", () => {
+        if (installing.state === "installed" || installing.state === "activated" || installing.state === "redundant") resolve();
+      });
+      setTimeout(resolve, 12000);
+    });
+    return reg.waiting;
+  }
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).then(reg => {
+      registration = reg;
+      if (reg.waiting && navigator.serviceWorker.controller) showUpdate();
+
+      reg.addEventListener("updatefound", () => {
+        const installing = reg.installing;
+        if (!installing) return;
+        installing.addEventListener("statechange", () => {
+          if (installing.state === "installed" && navigator.serviceWorker.controller) showUpdate();
+        });
+      });
+
+      checkPublishedVersion();
+      reg.update().catch(() => {});
+      setInterval(() => {
+        reg.update().catch(() => {});
+        checkPublishedVersion();
+      }, 120000);
+      window.addEventListener("focus", () => {
+        reg.update().catch(() => {});
+        checkPublishedVersion();
+      });
+    }).catch(() => checkPublishedVersion());
+  } else {
+    checkPublishedVersion();
+  }
+
+  button.addEventListener("click", async () => {
+    if (!navigator.onLine) {
+      button.textContent = "Connexion Internet requise";
+      return;
+    }
+    button.disabled = true;
+    button.textContent = "Préparation de la mise à jour…";
+    try {
+      if (registration) {
+        await registration.update();
+        const waiting = await waitForInstalledWorker(registration);
+        if (waiting) {
+          const changed = new Promise(resolve => {
+            navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true });
+            setTimeout(resolve, 10000);
+          });
+          waiting.postMessage({ type: "SKIP_WAITING" });
+          await changed;
+        }
+      }
+      window.location.reload();
+    } catch (_) {
+      button.disabled = false;
+      button.textContent = "Réessayer l’actualisation";
+    }
+  });
+})();
+</script>
 </body></html>
