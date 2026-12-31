@@ -1,12 +1,6 @@
 name: Preview V3 — Coran interactif
 
 on:
-  push:
-    branches:
-      - prototype-v3-isolee
-    paths:
-      - "moteur-v3/**"
-      - ".github/workflows/preview-v3.yml"
   workflow_dispatch:
 
 permissions:
