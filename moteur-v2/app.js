@@ -6,28 +6,21 @@ const RECITERS = {
 let catalogue = [], surah = null, surahData = null;
 let selected = new Set(), anchor = null, reciter = "husary";
 let repeatCount = 1, repeatRun = 1, sequence = [], position = 0, pass = 1;
-let playing = false, paused = false, timer = null;
+let playing = false, paused = false, timer = null, transitionMode = "pause";
 const audio = $("#audio");
 
 function setStatus(s) { $("#status").textContent = s; }
 function updatePlaybackControls() {
-  const button = $("#pausePlayback");
+  const button = $("#playToggle");
   if (!button) return;
-  button.disabled = !playing;
-  button.innerHTML = paused ? '<span class="transport-symbol">▶</span><span>Reprendre</span>' : '<span class="transport-symbol">Ⅱ</span><span>Pause</span>';
-  button.setAttribute("aria-label", paused ? "Reprendre la lecture" : "Mettre en pause");
+  button.classList.toggle("is-playing", playing && !paused);
+  button.setAttribute("aria-label", playing && !paused ? "Mettre en pause" : paused ? "Reprendre la lecture" : "Lire");
 }
-function updateSurahNavigation() {
-  const index = catalogue.findIndex(item => item.number === surah);
-  $("#prevSurah").disabled = index <= 0;
-  $("#nextSurah").disabled = index < 0 || index >= catalogue.length - 1;
-}
+
 function updateControls() {
-  $("#repeatButton").innerHTML = `<span class="repeat-label">RÉPÉTITION</span><strong>×${repeatCount}</strong>`;
+  $("#repeatButton").innerHTML = '<span class="repeat-glyph" aria-hidden="true">⟳</span><strong>' + repeatCount + '</strong>';
   $("#repeatButton").setAttribute("aria-label", `Répéter la sélection ${repeatCount} fois. Touchez pour passer à ${repeatCount >= 10 ? 1 : repeatCount + 1} fois.`);
   const ordered = [...selected].sort((a,b)=>a-b).map(i=>i+1);
-  const repeatValue = $("#repeatButton")?.querySelector("strong");
-  if (repeatValue) repeatValue.textContent = `×${repeatCount}`;
   updatePlaybackControls();
   $("#selectionInfo").textContent = selected.size
     ? `Sélection : ${selected.size} verset(s) — ${ordered.join(", ")}`
@@ -172,20 +165,24 @@ function playCurrent() {
 }
 audio.addEventListener("ended",()=>{
   if(!playing)return; position++;
-  timer=setTimeout(playCurrent,$("#transitionMode").value==="pause"?1200:80);
+  timer=setTimeout(playCurrent,transitionMode==="pause"?1200:80);
 });
 audio.addEventListener("error",()=>{if(playing){stopAudio();setStatus("Une piste audio n’a pas pu être chargée.");}});
 $("#surahSelect").addEventListener("change",e=>loadSurah(e.target.value).catch(e=>setStatus(e.message)));
 $("#reciterSelect").addEventListener("change",e=>{reciter=e.target.value;stopAudio();setStatus(`Récitant : ${RECITERS[reciter].name}`);});
-$("#playAll").addEventListener("click",()=>{
-  if(playing && !paused){setStatus("La lecture est déjà en cours.");return;}
-  const items=selected.size?[...selected].sort((a,b)=>a-b):[...surahData.verses.keys()];
-  startSequence(items,selected.size?repeatCount:1);
-});
-$("#pausePlayback").addEventListener("click",()=>{
-  if(!playing)return;
-  if(paused){paused=false;audio.play().then(updatePlaybackControls).catch(()=>{stopAudio();setStatus("Reprise impossible. Vérifiez la connexion.");});setStatus("Lecture reprise.");}
-  else{audio.pause();paused=true;updatePlaybackControls();setStatus("Lecture en pause.");}
+$("#playToggle").addEventListener("click",()=>{
+  if(!playing){
+    const items=selected.size?[...selected].sort((a,b)=>a-b):[...surahData.verses.keys()];
+    startSequence(items,selected.size?repeatCount:1);
+    return;
+  }
+  if(paused){
+    paused=false;
+    audio.play().then(updatePlaybackControls).catch(()=>{stopAudio();setStatus("Reprise impossible. Vérifiez la connexion.");});
+    setStatus("Lecture reprise.");
+  }else{
+    audio.pause();paused=true;updatePlaybackControls();setStatus("Lecture en pause.");
+  }
 });
 $("#stop").addEventListener("click",()=>{stopAudio();setStatus("Lecture arrêtée.");});
 $("#clear").addEventListener("click",()=>{stopAudio();selected.clear();anchor=null;renderVerses();updateControls();setStatus("Sélection effacée.");});
@@ -195,7 +192,22 @@ $("#repeatButton").addEventListener("click",()=>{
   updateControls();
   setStatus(`Répétition réglée sur ${repeatCount} fois pour la sélection.`);
 });
-$("#transitionMode").addEventListener("change",e=>setStatus(e.target.value==="pause"?"Pause pédagogique : 1,2 seconde entre les versets.":"Mode fluide : enchaînement rapide des pistes."));
+$("#transitionToggle").addEventListener("click",()=>{
+  const menu=$("#transitionMenu"), open=menu.hidden;
+  menu.hidden=!open;$("#transitionToggle").setAttribute("aria-expanded",String(open));
+});
+$("#transitionMenu").querySelectorAll("[data-transition]").forEach(button=>{
+  button.setAttribute("aria-pressed",String(button.dataset.transition===transitionMode));
+  button.addEventListener("click",()=>{
+    transitionMode=button.dataset.transition;
+    $("#transitionMenu").querySelectorAll("[data-transition]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+    $("#transitionMenu").hidden=true;$("#transitionToggle").setAttribute("aria-expanded","false");
+    setStatus(transitionMode==="pause"?"Enchaînement avec pause sélectionné.":"Enchaînement fluide sélectionné.");
+  });
+});
+document.addEventListener("click",event=>{
+  if(!event.target.closest(".transition-wrap")){$("#transitionMenu").hidden=true;$("#transitionToggle").setAttribute("aria-expanded","false");}
+});
 function audioURLs() {
   const urls=[], prefix=String(surah).padStart(3,"0");
   for(const key of Object.keys(RECITERS)){
