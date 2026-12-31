@@ -23,41 +23,26 @@
 <button type="button" id="updateNow">Actualiser maintenant</button>
 </div>
 <main class="wrap">
-<header class="hero">
-  <div class="arabic" id="surahArabic" lang="ar" dir="rtl">سُورَةُ الْقُرْآنِ</div>
-  <h1 id="surahTitle">Coran interactif</h1>
-  <p id="surahSubtitle">Choisissez une sourate pour commencer.</p>
+<header class="masthead" aria-label="Navigation du Coran">
+  <div class="masthead-plaque juz-plaque"><span>Juz’</span><strong>30</strong></div>
+  <label class="masthead-plaque surah-plaque"><span class="sr-only">Choisir une sourate</span><select id="surahSelect" aria-label="Choisir une sourate"></select><span class="plaque-caret">⌄</span></label>
+  <div class="sr-only"><div id="surahArabic" lang="ar" dir="rtl"></div><h1 id="surahTitle">Coran interactif</h1><p id="surahSubtitle"></p></div>
 </header>
-
 <section class="control-deck" aria-label="Panneau de commande">
-  <div class="control-topline">
-    <button class="nav-surah" id="prevSurah" type="button" aria-label="Sourate précédente">‹</button>
-    <label class="surah-picker"><span>SOURATE</span><select id="surahSelect" aria-label="Choisir une sourate"></select></label>
-    <button class="nav-surah" id="nextSurah" type="button" aria-label="Sourate suivante">›</button>
-    <label class="reciter-picker"><span>RÉCITANT</span><select id="reciterSelect" aria-label="Choisir le récitant">
-      <option value="husary">Al-Husary</option><option value="alafasy">Al-Afasy</option>
-    </select></label>
+  <div class="reciter-row"><span class="reciter-ornament" aria-hidden="true">✿</span><label class="reciter-picker"><span>RÉCITANT</span><select id="reciterSelect" aria-label="Choisir le récitant"><option value="husary">Al-Husary</option><option value="alafasy">Al-Afasy</option></select></label></div>
+  <div class="control-row">
+    <button class="icon-control repeat-control" id="repeatButton" type="button" aria-label="Répéter 1 fois"><span class="repeat-glyph" aria-hidden="true">⟳</span><strong>1</strong></button>
+    <button class="icon-control play-toggle" id="playToggle" type="button" aria-label="Lire"><span class="play-glyph" aria-hidden="true">▶</span><span class="pause-glyph" aria-hidden="true">Ⅱ</span></button>
+    <button class="icon-control stop-control" id="stop" type="button" aria-label="Arrêter"><span aria-hidden="true">■</span></button>
+    <div class="transition-wrap"><button class="icon-control transition-control" id="transitionToggle" type="button" aria-label="Réglage de l’enchaînement" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 29 13 34a8 8 0 0 1-11-11l9-9a8 8 0 0 1 11 0M30 19l5-5a8 8 0 0 1 11 11l-9 9a8 8 0 0 1-11 0M16 32l16-16"/></svg></button><div class="transition-menu" id="transitionMenu" hidden><button type="button" data-transition="pause">Enchaînement avec pause</button><button type="button" data-transition="fluid">Enchaînement fluide</button></div></div>
+    <button class="icon-control clear-icon" id="clear" type="button" aria-label="Effacer la sélection"><span aria-hidden="true">▤</span></button>
+    <button class="icon-control download-icon" id="downloadOffline" type="button" aria-label="Télécharger pour une utilisation hors ligne"><span aria-hidden="true">☁↓</span></button>
   </div>
-  <div class="control-bottomline">
-    <button class="transport-button play-button" id="playAll" type="button"><span class="transport-symbol">▶</span><span>Lire</span></button>
-    <button class="transport-button" id="pausePlayback" type="button" disabled><span class="transport-symbol">Ⅱ</span><span>Pause</span></button>
-    <button class="transport-button stop-button" id="stop" type="button"><span class="transport-symbol">■</span><span>Arrêter</span></button>
-    <button class="repeat-control" id="repeatButton" type="button"><span class="repeat-label">RÉPÉTITION</span><strong>×1</strong></button>
-    <label class="mode-picker"><span>ENCHAÎNEMENT</span><select id="transitionMode">
-      <option value="pause">Pédagogique</option><option value="fluid">Fluide</option>
-    </select></label>
-    <button class="download-control" id="downloadOffline" type="button"><span>↓</span><span>Hors ligne</span></button>
-  </div>
-  <div class="control-footline"><span>La lecture démarre sur la sélection, ou sur la sourate entière si aucun verset n’est sélectionné.</span><button id="clear" type="button" class="clear-control">Effacer la sélection</button></div>
 </section>
-<div class="status" id="offlineStatus" role="status" aria-live="polite">Initialisation du mode hors ligne…</div>
-<div class="status" id="selectionInfo">Aucune sélection</div>
-<div class="status" id="status">Touchez une vignette pour définir ou ajuster une plage continue. Aucun verset intermédiaire ne peut être omis.</div>
-
-<section id="posterWrap" hidden><img id="poster" class="poster" alt="Planche pédagogique de la sourate"></section>
-<section class="grid" id="verseGrid" aria-label="Versets de la sourate"></section>
-<p class="help">Sélection strictement contiguë : tous les versets compris entre la première et la dernière borne sont inclus, sans trou. Toucher une vignette extérieure étend la plage ; toucher une borne la resserre ; toucher un verset intérieur recentre la sélection sur ce seul verset. Le bouton « Répéter » fait défiler le nombre de répétitions de 1 à 10, puis revient à 1. Le nombre choisi s'applique à toute la plage sélectionnée. Les contenus restent séparés par sourate dans le catalogue. Le téléchargement hors ligne concerne la sourate sélectionnée et les deux récitants.</p>
-</main>
+<div class="status" id="offlineStatus" role="status" aria-live="polite">Initialisation du mode hors ligne…</div><div class="status" id="selectionInfo">Aucune sélection</div><div class="status" id="status">Touchez une vignette pour définir ou ajuster une plage continue. Aucun verset intermédiaire ne peut être omis.</div>
+<section id="posterWrap" hidden><img id="poster" class="poster" alt="Planche pédagogique de la sourate"></section><section class="grid" id="verseGrid" aria-label="Versets de la sourate"></section>
+<p class="help">Sélection strictement contiguë : tous les versets compris entre la première et la dernière borne sont inclus, sans trou. Toucher une vignette extérieure étend la plage ; toucher une borne la resserre ; toucher un verset intérieur recentre la sélection sur ce seul verset. Le bouton de répétition fait défiler le nombre de répétitions de 1 à 10, puis revient à 1. Le nombre choisi s'applique à toute la plage sélectionnée. Les contenus restent séparés par sourate dans le catalogue. Le téléchargement hors ligne concerne la sourate sélectionnée et les deux récitants.</p>
+<footer class="page-footer" aria-hidden="true"></footer></main>
 <audio id="audio" preload="none" playsinline></audio>
 <script src="./app.js"></script>
 <script>
