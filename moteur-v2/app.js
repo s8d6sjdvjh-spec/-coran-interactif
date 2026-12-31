@@ -23,7 +23,7 @@ function updateSurahNavigation() {
   $("#nextSurah").disabled = index < 0 || index >= catalogue.length - 1;
 }
 function updateControls() {
-  $("#repeatButton").textContent = `Répéter ×${repeatCount}`;
+  $("#repeatButton").innerHTML = `<span class="repeat-label">RÉPÉTITION</span><strong>×${repeatCount}</strong>`;
   $("#repeatButton").setAttribute("aria-label", `Répéter la sélection ${repeatCount} fois. Touchez pour passer à ${repeatCount >= 10 ? 1 : repeatCount + 1} fois.`);
   const ordered = [...selected].sort((a,b)=>a-b).map(i=>i+1);
   const repeatValue = $("#repeatButton")?.querySelector("strong");
