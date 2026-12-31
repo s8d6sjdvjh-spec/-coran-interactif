@@ -65,16 +65,16 @@
     "alafasy": "https://everyayah.com/data/Alafasy_128kbps/"
   },
   "images": [
-    "./images/101-01-trompette.svg",
-    "./images/101-02-calamite-cosmique.svg",
-    "./images/101-03-immensite.svg",
-    "./images/101-04-papillons.svg",
-    "./images/101-05-montagnes-laine.svg",
-    "./images/101-06-balance-lourde.svg",
-    "./images/101-07-vie-heureuse.svg",
-    "./images/101-08-balance-legere.svg",
-    "./images/101-09-abyme.svg",
-    "./images/101-10-abime-en-feu.svg",
-    "./images/101-11-feu-ardent.svg"
+    "./images/101-01-terre-fendue.webp",
+    "./images/101-02-sol-fissure-humains.webp",
+    "./images/101-03-lumiere-ciel-rouge.webp",
+    "./images/101-04-papillons.webp",
+    "./images/101-05-montagne-disloquee.webp",
+    "./images/101-06-balance-bonnes-actions.webp",
+    "./images/101-07-paradis.webp",
+    "./images/101-08-balance-mauvaises-actions.webp",
+    "./images/101-09-abime-vertigineux.webp",
+    "./images/101-10-interieur-abime.webp",
+    "./images/101-11-feu-ardent.webp"
   ]
 }
