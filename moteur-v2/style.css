@@ -52,3 +52,27 @@ select option{color:#17243a}
 .tilePlay{align-items:stretch}
 .tileArt{height:auto;min-height:100%;align-self:stretch;object-fit:cover}
 @media(max-width:650px){.tileArt{height:auto;min-height:100%}}
+
+/* Panneau de commande vitré — navigation et transport */
+.control-deck{margin:12px auto 14px;padding:12px;max-width:980px;border:1px solid #d9b765;border-radius:20px;background:linear-gradient(145deg,rgba(34,58,91,.94),rgba(10,25,48,.96));box-shadow:0 10px 28px #0007,inset 0 1px 0 #ffffff24;backdrop-filter:blur(14px)}
+.control-topline,.control-bottomline{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.control-topline{padding-bottom:11px;border-bottom:1px solid #d9b76555}
+.surah-picker,.reciter-picker,.mode-picker{display:flex;flex-direction:column;gap:4px;min-width:0}
+.surah-picker{flex:1;max-width:360px}.reciter-picker{width:180px}.mode-picker{width:145px}
+.surah-picker>span,.reciter-picker>span,.mode-picker>span,.repeat-label{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#e8c982}
+.surah-picker select,.reciter-picker select,.mode-picker select{width:100%;max-width:none;min-height:42px;padding:8px 12px;border:1px solid #c9a65c;border-radius:11px;background:#f8f2e5;color:#17243a;font-size:14px;font-weight:750}
+.nav-surah{width:43px;height:43px;flex:0 0 43px;border:1px solid #d8b967;border-radius:13px;background:linear-gradient(145deg,#294b75,#142b4b);color:#ffe2a1;font-size:30px;line-height:1;cursor:pointer}
+.nav-surah:disabled{opacity:.3;cursor:default}
+.control-bottomline{padding:12px 0 8px;gap:8px}
+.transport-button{min-width:76px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #bca56f;border-radius:14px;background:linear-gradient(145deg,#263f62,#142744);color:#f8f0df;font-size:11px;font-weight:750;cursor:pointer}
+.transport-button .transport-symbol{font-size:21px;line-height:1}
+.transport-button.play-button{background:linear-gradient(145deg,#f0d18a,#c99a43);color:#17243a;border-color:#ffe8b5}
+.transport-button:disabled{opacity:.35;cursor:default}
+.transport-button.stop-button{border-color:#9f8580}
+.repeat-control{min-width:88px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #d5b66e;border-radius:14px;background:#102441;color:#fff0c8;cursor:pointer}
+.repeat-control strong{font-size:19px;color:#ffe0a0}
+.download-control{min-height:58px;min-width:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #8eb6bf;border-radius:14px;background:linear-gradient(145deg,#24556a,#15374c);color:#e4faff;font-size:11px;font-weight:750;cursor:pointer}
+.download-control>span:first-child{font-size:21px}
+.control-footline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid #d9b76555;color:#cbd8e8;font-size:11px;line-height:1.4}
+.clear-control{border:0;background:transparent;color:#f1d08a;text-decoration:underline;font:inherit;white-space:nowrap;cursor:pointer}
+@media(max-width:600px){.control-deck{padding:10px;border-radius:16px}.control-topline{gap:7px}.surah-picker{flex:1;max-width:none}.reciter-picker{width:100%;max-width:none}.control-bottomline{gap:6px;justify-content:space-between}.transport-button{flex:1;min-width:64px;min-height:54px}.repeat-control{min-width:70px;flex:1}.mode-picker{width:100px;flex:1}.download-control{min-width:68px;flex:1}.control-footline{align-items:flex-start;font-size:10px}.clear-control{font-size:10px}}
