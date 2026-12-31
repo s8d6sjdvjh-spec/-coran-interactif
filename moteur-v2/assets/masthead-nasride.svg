@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#092b58"/><stop offset=".55" stop-color="#1472a0"/><stop offset="1" stop-color="#e6c17b"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".45" stop-color="#d9a83f"/><stop offset="1" stop-color="#fff0b0"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff4c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient>
+ <pattern id="geo" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M36 2 70 36 36 70 2 36Z M36 14 58 36 36 58 14 36Z" fill="none" stroke="#e4bd65" stroke-width="2" opacity=".65"/><circle cx="36" cy="36" r="5" fill="#e4bd65" opacity=".7"/></pattern>
+</defs>
+<rect width="1200" height="520" fill="url(#sky)"/><circle cx="600" cy="275" r="240" fill="url(#glow)"/>
+<path d="M0 400 Q180 330 300 390T600 375T900 390T1200 365V520H0Z" fill="#0b3152" opacity=".6"/>
+<g fill="#e7d4a2" stroke="#b98a3b" stroke-width="5">
+<path d="M350 400V280Q350 225 410 225Q470 225 470 280V400Z"/><path d="M730 400V280Q730 225 790 225Q850 225 850 280V400Z"/>
+<path d="M470 400V215Q470 130 600 130Q730 130 730 215V400Z"/>
+<path d="M540 132Q600 35 660 132Z"/><path d="M380 228Q410 160 440 228Z"/><path d="M760 228Q790 160 820 228Z"/>
+<path d="M330 400V170H350V400Z M850 400V170H870V400Z"/><path d="M322 170 340 115 358 170Z M842 170 860 115 878 170Z"/>
+</g>
+<g fill="#174a68" stroke="#d8b15c" stroke-width="4"><path d="M565 400V285Q565 220 600 195Q635 220 635 285V400Z"/><path d="M390 400V300Q390 270 410 250Q430 270 430 300V400Z"/><path d="M770 400V300Q770 270 790 250Q810 270 810 300V400Z"/></g>
+<g stroke="#d9b35d" stroke-width="4" fill="none"><path d="M0 0H1200V520H0Z"/><path d="M18 18H1182V502H18Z"/><path d="M0 0Q120 0 120 120Q0 120 0 0ZM1200 0Q1080 0 1080 120Q1200 1200 1200 0ZM0 520Q120 520 120 400Q0 400 0 520ZM1200 520Q1080 520 1080 400Q1200 400 1200 520Z"/></g>
+<rect x="18" y="18" width="1164" height="484" fill="url(#geo)" opacity=".18"/>
+</svg>
