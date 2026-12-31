@@ -1,0 +1,55 @@
+name: Versionner le moteur V2
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "moteur-v2/**"
+      - ".github/workflows/publish-version-v2.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mettre à jour la version publiée
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import json, os, re
+          version = os.environ["RELEASE_SHA"]
+          page = "moteur-v2/index.html"
+          with open(page, encoding="utf-8") as f:
+              html = f.read()
+          html, count = re.subn(r'(<meta name="app-version" content=")[^"]*(">)',
+                                rf'\g<1>{version}\g<2>', html, count=1)
+          if count != 1:
+              raise SystemExit("Balise de version absente")
+          with open(page, "w", encoding="utf-8") as f:
+              f.write(html)
+          worker_path = "moteur-v2/sw.js"
+          with open(worker_path, encoding="utf-8") as f:
+              worker = f.read()
+          worker, count = re.subn(r'const RELEASE_VERSION = "[^"]+";',
+                                  f'const RELEASE_VERSION = "{version}";', worker, count=1)
+          if count != 1:
+              raise SystemExit("Identifiant du service worker absent")
+          with open(worker_path, "w", encoding="utf-8") as f:
+              f.write(worker)
+          with open("moteur-v2/version.json", "w", encoding="utf-8") as f:
+              json.dump({"version": version}, f)
+              f.write("\\n")
+          PY
+      - name: Enregistrer la version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add moteur-v2/index.html moteur-v2/sw.js moteur-v2/version.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: versionner le moteur V2 [skip ci]"
+          git push
