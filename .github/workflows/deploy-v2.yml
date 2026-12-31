@@ -1,0 +1,38 @@
+name: Publication V2 — Coran interactif
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "moteur-v2/**"
+      - ".github/workflows/deploy-v2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer la version V2
+        uses: actions/checkout@v4
+      - name: Configurer GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Préparer uniquement le moteur V2
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: moteur-v2
+      - name: Publier le moteur V2
+        id: deployment
+        uses: actions/deploy-pages@v4
