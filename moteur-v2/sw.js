@@ -1,4 +1,4 @@
-const RELEASE_VERSION = "bb0b514743c61bdbd11372dbf516d2c77c7aa076";
+const RELEASE_VERSION = "e625cdc1e5040b331b27189dec27f2d955ec97c9";
 const PAGE_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-static`;
 const DATA_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-data`;
 const AUDIO_CACHE = "coran-moteur-v2-audio";
