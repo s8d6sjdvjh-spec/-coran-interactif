@@ -78,3 +78,52 @@ select option{color:#17243a}
 @media(max-width:600px){.control-deck{padding:10px;border-radius:16px}.control-topline{gap:7px}.surah-picker{flex:1;max-width:none}.reciter-picker{width:100%;max-width:none}.control-bottomline{gap:6px;justify-content:space-between}.transport-button{flex:1;min-width:64px;min-height:54px}.repeat-control{min-width:70px;flex:1}.mode-picker{width:100px;flex:1}.download-control{min-width:68px;flex:1}.control-footline{align-items:flex-start;font-size:10px}.clear-control{font-size:10px}}
 
 /* Déploiement de la version de commande */
+
+/* Nouvelle composition architecturale Nasride */
+body{background:#07162d;color:#fff}
+.wrap{max-width:1100px;padding:0 12px 0}
+.masthead{position:relative;min-height:clamp(190px,42vw,360px);margin:0 auto 12px;background:#0d3156 url("./assets/masthead-nasride.svg") center/cover no-repeat;border:1px solid #d6ad5b;border-top:0;border-radius:0 0 24px 24px;overflow:hidden;box-shadow:0 8px 26px #0006}
+.masthead:after{content:"";position:absolute;inset:8px;border:1px solid #e8c878;border-radius:0 0 18px 18px;pointer-events:none}
+.masthead-plaque{position:absolute;z-index:1;top:17%;min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 18px;background:linear-gradient(145deg,#fff8e6,#e7d2a4);border:3px solid #c99a42;border-radius:22px;color:#10294b;box-shadow:0 3px 0 #805a25,0 8px 16px #00152d80,inset 0 2px 3px #fff}
+.juz-plaque{left:5%;min-width:120px;font-family:Georgia,serif;font-size:clamp(19px,4vw,30px)}
+.juz-plaque strong{font-size:1.2em}
+.surah-plaque{right:5%;min-width:190px;max-width:48%}
+.surah-plaque select{width:100%;max-width:none;padding:0 18px 0 0;border:0;background:transparent;color:#10294b;font-family:Georgia,serif;font-weight:800;font-size:clamp(15px,3vw,23px);text-align:center;appearance:none}
+.surah-plaque select option{color:#10294b}
+.plaque-caret{position:absolute;right:13px;font-size:23px;pointer-events:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.control-deck{max-width:980px;margin:0 auto 12px;padding:12px;border:1px solid #d9b765;border-radius:22px;background:linear-gradient(145deg,rgba(24,62,93,.83),rgba(7,28,54,.9));box-shadow:0 8px 24px #0005,inset 0 1px 0 #ffffff35;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.reciter-row{display:flex;align-items:center;gap:12px;padding:0 12px 10px;border-bottom:1px solid #d9b76566}
+.reciter-ornament{color:#f1d38b;font-size:27px;text-shadow:0 2px 4px #0008}
+.reciter-picker{flex:1;display:flex;align-items:center;gap:14px;min-width:0}
+.reciter-picker>span{font-size:11px;letter-spacing:2px;font-weight:850;color:#f1d38b;white-space:nowrap}
+.reciter-picker select{width:100%;max-width:none;min-height:48px;padding:8px 16px;border:1px solid #e2c47a;border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(18,65,101,.72));color:#fff;font-size:17px;font-weight:800;box-shadow:inset 0 2px 7px #fff3,0 3px 6px #00152d80}
+.reciter-picker select option{color:#17243a}
+.control-row{display:flex;align-items:center;justify-content:space-between;gap:clamp(4px,1.2vw,12px);padding:12px 2px 1px}
+.icon-control{position:relative;flex:1;min-width:0;min-height:clamp(52px,8vw,76px);display:flex;align-items:center;justify-content:center;border:1px solid #e5c777;border-radius:17px;background:linear-gradient(145deg,rgba(102,174,207,.5),rgba(14,62,101,.84));color:#ffe8ad;box-shadow:inset 0 2px 5px #fff7,inset 0 -4px 8px #00152d70,0 4px 7px #00152d8c;cursor:pointer}
+.icon-control:active{transform:translateY(2px);box-shadow:inset 0 3px 8px #00152d80,0 1px 3px #00152d80}
+.repeat-control{flex:1.05;flex-direction:row;gap:2px;border-radius:16px;background:linear-gradient(145deg,#1d5680,#0a2c50)}
+.repeat-glyph{font-size:clamp(26px,5vw,39px);line-height:1}
+.repeat-control strong{display:grid;place-items:center;min-width:27px;height:27px;padding:0 5px;border:1px solid #ffe4a0;border-radius:50%;background:linear-gradient(145deg,#225b8a,#0c2d51);color:#fff2c6;font-size:16px;box-shadow:0 2px 4px #00152d99}
+.play-toggle{flex:1.25;min-width:0;border-radius:50%;max-width:82px;aspect-ratio:1;min-height:0;background:radial-gradient(circle at 30% 22%,#4e9dc9 0,#17679b 35%,#07345e 78%);border:3px solid #f1d38b;box-shadow:inset 0 3px 8px #fff8,inset 0 -6px 12px #00152d99,0 5px 10px #00152d99}
+.play-toggle span{font-size:clamp(22px,4vw,34px);text-shadow:0 2px 3px #00152d}
+.play-toggle .pause-glyph{display:none;letter-spacing:-4px}
+.play-toggle.is-playing .play-glyph{display:none}
+.play-toggle.is-playing .pause-glyph{display:block}
+.stop-control{flex:.9;font-size:clamp(24px,4vw,34px)}
+.transition-wrap{position:relative;flex:1;min-width:0}
+.transition-control svg{width:clamp(27px,4.5vw,38px);height:clamp(27px,4.5vw,38px);fill:none;stroke:currentColor;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}
+.transition-menu{position:absolute;z-index:20;top:calc(100% + 9px);left:50%;transform:translateX(-50%);width:min(245px,78vw);padding:6px;border:1px solid #e4c477;border-radius:14px;background:rgba(9,37,67,.97);box-shadow:0 9px 24px #0009;backdrop-filter:blur(10px)}
+.transition-menu[hidden]{display:none}
+.transition-menu button{display:block;width:100%;padding:12px 10px;border:0;border-radius:9px;background:transparent;color:#fff0c8;text-align:left;font-size:14px;font-weight:700}
+.transition-menu button[aria-pressed="true"]{background:linear-gradient(120deg,#1e5c89,#102d50);outline:1px solid #d9b765}
+.clear-icon,.download-icon{font-size:clamp(25px,4vw,34px)}
+.clear-icon{flex:.9}
+.download-icon{flex:1.05}
+.status{margin:5px 0;color:#e8d5a9}
+#selectionInfo{color:#fff}
+.grid{margin:10px auto 16px}
+.help{margin:12px 3px 18px}
+.page-footer{height:clamp(220px,48vw,420px);margin:12px -12px 0;background:#07162d url("./assets/footer-nuit-nasride.svg") center/cover no-repeat;border-top:1px solid #d9b765;position:relative}
+.page-footer:before{content:"";position:absolute;inset:8px 8px 0;border:1px solid #d9b765;border-bottom:0;border-radius:18px 18px 0 0;pointer-events:none}
+@media(max-width:390px){.wrap{padding-left:7px;padding-right:7px}.masthead{min-height:190px}.masthead-plaque{top:18%;padding:8px 10px}.juz-plaque{min-width:102px;left:4%}.surah-plaque{right:4%;min-width:150px}.reciter-row{padding:0 5px 9px;gap:8px}.reciter-picker{gap:8px}.reciter-picker>span{font-size:9px;letter-spacing:1.2px}.reciter-picker select{min-height:44px;font-size:15px}.control-deck{padding:9px}.control-row{gap:4px;padding-top:10px}.icon-control{min-height:49px;border-radius:13px}.play-toggle{max-width:62px;border-width:2px}.repeat-glyph{font-size:25px}.repeat-control strong{min-width:23px;height:23px;font-size:14px}.stop-control{font-size:24px}.transition-menu{width:220px}.page-footer{margin-left:-7px;margin-right:-7px}}
