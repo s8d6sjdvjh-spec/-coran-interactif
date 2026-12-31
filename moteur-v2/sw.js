@@ -1,4 +1,4 @@
-const VERSION = "coran-moteur-v2-2";
+const VERSION = "coran-moteur-v2-3";
 const STATIC_CACHE = `${VERSION}-static`;
 const DATA_CACHE = `${VERSION}-data`;
 const AUDIO_CACHE = `${VERSION}-audio`;
