@@ -64,69 +64,71 @@ async function loadSurah(number) {
 function renderVerses() {
   const grid=$("#verseGrid"); grid.replaceChildren();
   surahData.verses.forEach((v,i)=>{
-    const card=document.createElement("button");
-    card.type="button"; card.className="tile";
-    const isSelected = selected.has(i);
+    const card=document.createElement("article");
+    card.className="tile";
+    const isSelected=selected.has(i);
     if(isSelected) card.classList.add("selected");
     if(playing && sequence[position]===i) card.classList.add("active");
-    card.setAttribute("aria-pressed", String(isSelected));
-    card.setAttribute("aria-label", `Verset ${i+1}${isSelected ? ", sélectionné" : ", non sélectionné"}. Toucher pour ${isSelected ? "désélectionner" : "sélectionner"}.`);
+
+    const play=document.createElement("button");
+    play.type="button";
+    play.className="tilePlay";
+    play.setAttribute("aria-label",`Écouter immédiatement le verset ${i+1}`);
     const art=surahData.images?.[i];
     if(art) {
       const img=document.createElement("img");
       img.className="tileArt"; img.src=art; img.alt=`Illustration du verset ${i+1}`;
-      card.append(img);
+      play.append(img);
     }
-    const selector=document.createElement("span");
-    selector.className="verseSelector";
-    selector.setAttribute("aria-hidden","true");
-    selector.textContent=isSelected ? "✓" : "";
     const number=document.createElement("span"); number.className="num"; number.textContent=String(i+1);
     const ar=document.createElement("div"); ar.className="arabic"; ar.dir="rtl"; ar.lang="ar"; ar.textContent=v.ar;
     const phon=document.createElement("div"); phon.className="phon"; phon.textContent=v.phon;
     const fr=document.createElement("div"); fr.className="translation"; fr.textContent=v.fr;
     const text=document.createElement("div"); text.className="tileText"; text.append(number,ar,phon,fr);
-    card.append(selector,text); card.addEventListener("click",()=>toggleVerse(i)); grid.append(card);
+    play.append(text);
+    play.addEventListener("click",()=>startSequence([i],1));
+
+    const selector=document.createElement("label");
+    selector.className="verseSelector";
+    selector.setAttribute("aria-label",`Sélectionner le verset ${i+1}`);
+    const input=document.createElement("input");
+    input.type="checkbox";
+    input.checked=isSelected;
+    input.setAttribute("aria-label",`Sélectionner le verset ${i+1}`);
+    input.addEventListener("change",()=>toggleVerse(i,input.checked));
+    selector.append(input);
+    card.append(play,selector);
+    grid.append(card);
   });
 }
-function toggleVerse(i) {
-  if (playing) stopAudio();
-
-  // INVARIANT : selected représente toujours un intervalle entier [a,b].
-  // Aucun verset situé entre les deux bornes ne peut être absent.
-  if (selected.size === 0) {
-    selected = new Set([i]);
+function toggleVerse(i, checked) {
+  const ordered=[...selected].sort((a,b)=>a-b);
+  if(checked) {
+    if(selected.size===0) selected=new Set([i]);
+    else if(selected.has(i)) return;
+    else {
+      const first=ordered[0], last=ordered[ordered.length-1];
+      const lo=Math.min(first,i), hi=Math.max(last,i);
+      selected=new Set(Array.from({length:hi-lo+1},(_,k)=>lo+k));
+    }
   } else {
-    const ordered = [...selected].sort((a, b) => a - b);
-    const first = ordered[0];
-    const last = ordered[ordered.length - 1];
-
-    if (i < first) {
-      // Toucher avant la borne de début étend la plage jusqu'à i.
-      selected = new Set(Array.from({ length: last - i + 1 }, (_, k) => i + k));
-    } else if (i > last) {
-      // Toucher après la borne de fin étend la plage jusqu'à i.
-      selected = new Set(Array.from({ length: i - first + 1 }, (_, k) => first + k));
-    } else if (i === first && first === last) {
-      selected.clear();
-    } else if (i === first) {
-      // Désélectionner la borne de début la fait avancer d'un verset.
-      selected.delete(first);
-    } else if (i === last) {
-      // Désélectionner la borne de fin la fait reculer d'un verset.
-      selected.delete(last);
-    } else {
-      // Un verset intérieur ne peut pas être retiré isolément :
-      // il devient l'unique verset sélectionné, sans créer de trou.
-      selected = new Set([i]);
+    if(!selected.has(i)) return;
+    if(selected.size===1) selected.clear();
+    else {
+      const first=ordered[0], last=ordered[ordered.length-1];
+      if(i===first) selected.delete(first);
+      else if(i===last) selected.delete(last);
+      else {
+        setStatus("Pour conserver une plage continue, décochez une des deux bornes de la sélection.");
+        renderVerses(); updateControls(); return;
+      }
     }
   }
-
   renderVerses();
   updateControls();
-  const ordered = [...selected].sort((a, b) => a - b).map(n => n + 1);
+  const result=[...selected].sort((a,b)=>a-b).map(n=>n+1);
   setStatus(selected.size
-    ? `Sélection contiguë : versets ${ordered[0]} à ${ordered[ordered.length - 1]} (${selected.size} verset(s)).`
+    ? `Sélection contiguë : versets ${result[0]} à ${result[result.length-1]} (${result.length} verset(s)).`
     : "Sélection vide.");
 }
 function audioURL(index) {
