@@ -6,14 +6,29 @@ const RECITERS = {
 let catalogue = [], surah = null, surahData = null;
 let selected = new Set(), anchor = null, reciter = "husary";
 let repeatCount = 1, repeatRun = 1, sequence = [], position = 0, pass = 1;
-let playing = false, timer = null;
+let playing = false, paused = false, timer = null;
 const audio = $("#audio");
 
 function setStatus(s) { $("#status").textContent = s; }
+function updatePlaybackControls() {
+  const button = $("#pausePlayback");
+  if (!button) return;
+  button.disabled = !playing;
+  button.innerHTML = paused ? '<span class="transport-symbol">▶</span><span>Reprendre</span>' : '<span class="transport-symbol">Ⅱ</span><span>Pause</span>';
+  button.setAttribute("aria-label", paused ? "Reprendre la lecture" : "Mettre en pause");
+}
+function updateSurahNavigation() {
+  const index = catalogue.findIndex(item => item.number === surah);
+  $("#prevSurah").disabled = index <= 0;
+  $("#nextSurah").disabled = index < 0 || index >= catalogue.length - 1;
+}
 function updateControls() {
   $("#repeatButton").textContent = `Répéter ×${repeatCount}`;
   $("#repeatButton").setAttribute("aria-label", `Répéter la sélection ${repeatCount} fois. Touchez pour passer à ${repeatCount >= 10 ? 1 : repeatCount + 1} fois.`);
   const ordered = [...selected].sort((a,b)=>a-b).map(i=>i+1);
+  const repeatValue = $("#repeatButton")?.querySelector("strong");
+  if (repeatValue) repeatValue.textContent = `×${repeatCount}`;
+  updatePlaybackControls();
   $("#selectionInfo").textContent = selected.size
     ? `Sélection : ${selected.size} verset(s) — ${ordered.join(", ")}`
     : "Aucune sélection";
@@ -137,12 +152,12 @@ function audioURL(index) {
   return `${base}${String(surah).padStart(3,"0")}${String(index+1).padStart(3,"0")}.mp3`;
 }
 function stopAudio() {
-  playing=false; if(timer) clearTimeout(timer); timer=null;
+  playing=false; paused=false; if(timer) clearTimeout(timer); timer=null; updatePlaybackControls();
   audio.pause(); audio.removeAttribute("src"); audio.load();
   if(surahData) renderVerses();
 }
 function startSequence(items,repetitions) {
-  stopAudio(); sequence=items.slice(); position=0; pass=1; repeatRun=repetitions; playing=true; playCurrent();
+  stopAudio(); sequence=items.slice(); position=0; pass=1; repeatRun=repetitions; playing=true; paused=false; updatePlaybackControls(); playCurrent();
 }
 function playCurrent() {
   if(!playing) return;
@@ -162,10 +177,15 @@ audio.addEventListener("ended",()=>{
 audio.addEventListener("error",()=>{if(playing){stopAudio();setStatus("Une piste audio n’a pas pu être chargée.");}});
 $("#surahSelect").addEventListener("change",e=>loadSurah(e.target.value).catch(e=>setStatus(e.message)));
 $("#reciterSelect").addEventListener("change",e=>{reciter=e.target.value;stopAudio();setStatus(`Récitant : ${RECITERS[reciter].name}`);});
-$("#playAll").addEventListener("click",()=>startSequence([...surahData.verses.keys()],1));
-$("#playSelected").addEventListener("click",()=>{
-  if(!selected.size){setStatus("Sélectionnez d’abord un ou plusieurs versets.");return;}
-  startSequence([...selected].sort((a,b)=>a-b),repeatCount);
+$("#playAll").addEventListener("click",()=>{
+  if(playing && !paused){setStatus("La lecture est déjà en cours.");return;}
+  const items=selected.size?[...selected].sort((a,b)=>a-b):[...surahData.verses.keys()];
+  startSequence(items,selected.size?repeatCount:1);
+});
+$("#pausePlayback").addEventListener("click",()=>{
+  if(!playing)return;
+  if(paused){paused=false;audio.play().then(updatePlaybackControls).catch(()=>{stopAudio();setStatus("Reprise impossible. Vérifiez la connexion.");});setStatus("Lecture reprise.");}
+  else{audio.pause();paused=true;updatePlaybackControls();setStatus("Lecture en pause.");}
 });
 $("#stop").addEventListener("click",()=>{stopAudio();setStatus("Lecture arrêtée.");});
 $("#clear").addEventListener("click",()=>{stopAudio();selected.clear();anchor=null;renderVerses();updateControls();setStatus("Sélection effacée.");});
