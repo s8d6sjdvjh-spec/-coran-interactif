@@ -1,1 +1,80 @@
-{"number":101,"name":"Al-Qāriʿa","title":"La Calamité","basmala":"سُورَةُ الْقَارِعَةِ","verses":[{"ar":"الْقَارِعَةُ","phon":"Al-qāri‘ah","fr":"La Calamité."},{"ar":"مَا الْقَارِعَةُ","phon":"Mā al-qāri‘ah","fr":"Qu’est-ce que la Calamité ?"},{"ar":"وَمَا أَدْرَاكَ مَا الْقَارِعَةُ","phon":"Wa mā adrāka mā al-qāri‘ah","fr":"Et qui te fera comprendre ce qu’est la Calamité ?"},{"ar":"يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ","phon":"Yawma yakūnu-n-nāsu kal-farāshi-l-mabthūth","fr":"Ce jour-là, les gens seront comme des papillons éparpillés."},{"ar":"وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنْفُوشِ","phon":"Wa takūnu-l-jibālu kal-‘ihni-l-manfūsh","fr":"Et les montagnes seront comme de la laine cardée."},{"ar":"فَأَمَّا مَنْ ثَقُلَتْ مَوَازِينُهُ","phon":"Fa-ammā man thaqulat mawāzīnuhū","fr":"Celui dont les balances pèseront lourd,"},{"ar":"فَهُوَ فِي عِيشَةٍ رَاضِيَةٍ","phon":"Fa-huwa fī ‘īshatin rāḍiyah","fr":"celui-là connaîtra une vie heureuse."},{"ar":"وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ","phon":"Wa-ammā man khaffat mawāzīnuhū","fr":"Quant à celui dont les balances seront légères,"},{"ar":"فَأُمُّهُ هَاوِيَةٌ","phon":"Fa-ummuhū hāwiyah","fr":"son refuge sera l’Abîme."},{"ar":"وَمَا أَدْرَاكَ مَا هِيَهْ","phon":"Wa mā adrāka mā hiyah","fr":"Et qui te fera comprendre ce qu’est l’Abîme ?"},{"ar":"نَارٌ حَامِيَةٌ","phon":"Nārun ḥāmiyah","fr":"C’est un Feu ardent."}],"audio":{"husary":"https://everyayah.com/data/Husary_128kbps/","alafasy":"https://everyayah.com/data/Alafasy_128kbps/"},"images":[null,null,null,null,null,null,null,null,"./images/101-09-abyme.svg","./images/101-10-abime-en-feu.svg","./images/101-11-feu-ardent.svg"]}
+{
+  "number": 101,
+  "name": "Al-Qāriʿa",
+  "title": "La Calamité",
+  "basmala": "سُورَةُ الْقَارِعَةِ",
+  "verses": [
+    {
+      "ar": "الْقَارِعَةُ",
+      "phon": "Al-qāri‘ah",
+      "fr": "La Calamité."
+    },
+    {
+      "ar": "مَا الْقَارِعَةُ",
+      "phon": "Mā al-qāri‘ah",
+      "fr": "Qu’est-ce que la Calamité ?"
+    },
+    {
+      "ar": "وَمَا أَدْرَاكَ مَا الْقَارِعَةُ",
+      "phon": "Wa mā adrāka mā al-qāri‘ah",
+      "fr": "Et qui te fera comprendre ce qu’est la Calamité ?"
+    },
+    {
+      "ar": "يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ",
+      "phon": "Yawma yakūnu-n-nāsu kal-farāshi-l-mabthūth",
+      "fr": "Ce jour-là, les gens seront comme des papillons éparpillés."
+    },
+    {
+      "ar": "وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنْفُوشِ",
+      "phon": "Wa takūnu-l-jibālu kal-‘ihni-l-manfūsh",
+      "fr": "Et les montagnes seront comme de la laine cardée."
+    },
+    {
+      "ar": "فَأَمَّا مَنْ ثَقُلَتْ مَوَازِينُهُ",
+      "phon": "Fa-ammā man thaqulat mawāzīnuhū",
+      "fr": "Celui dont les balances pèseront lourd,"
+    },
+    {
+      "ar": "فَهُوَ فِي عِيشَةٍ رَاضِيَةٍ",
+      "phon": "Fa-huwa fī ‘īshatin rāḍiyah",
+      "fr": "celui-là connaîtra une vie heureuse."
+    },
+    {
+      "ar": "وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ",
+      "phon": "Wa-ammā man khaffat mawāzīnuhū",
+      "fr": "Quant à celui dont les balances seront légères,"
+    },
+    {
+      "ar": "فَأُمُّهُ هَاوِيَةٌ",
+      "phon": "Fa-ummuhū hāwiyah",
+      "fr": "son refuge sera l’Abîme."
+    },
+    {
+      "ar": "وَمَا أَدْرَاكَ مَا هِيَهْ",
+      "phon": "Wa mā adrāka mā hiyah",
+      "fr": "Et qui te fera comprendre ce qu’est l’Abîme ?"
+    },
+    {
+      "ar": "نَارٌ حَامِيَةٌ",
+      "phon": "Nārun ḥāmiyah",
+      "fr": "C’est un Feu ardent."
+    }
+  ],
+  "audio": {
+    "husary": "https://everyayah.com/data/Husary_128kbps/",
+    "alafasy": "https://everyayah.com/data/Alafasy_128kbps/"
+  },
+  "images": [
+    "./images/101-01-trompette.svg",
+    "./images/101-02-calamite-cosmique.svg",
+    "./images/101-03-immensite.svg",
+    "./images/101-04-papillons.svg",
+    "./images/101-05-montagnes-laine.svg",
+    "./images/101-06-balance-lourde.svg",
+    "./images/101-07-vie-heureuse.svg",
+    "./images/101-08-balance-legere.svg",
+    "./images/101-09-abyme.svg",
+    "./images/101-10-abime-en-feu.svg",
+    "./images/101-11-feu-ardent.svg"
+  ]
+}
