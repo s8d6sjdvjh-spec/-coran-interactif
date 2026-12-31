@@ -76,3 +76,5 @@ select option{color:#17243a}
 .control-footline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid #d9b76555;color:#cbd8e8;font-size:11px;line-height:1.4}
 .clear-control{border:0;background:transparent;color:#f1d08a;text-decoration:underline;font:inherit;white-space:nowrap;cursor:pointer}
 @media(max-width:600px){.control-deck{padding:10px;border-radius:16px}.control-topline{gap:7px}.surah-picker{flex:1;max-width:none}.reciter-picker{width:100%;max-width:none}.control-bottomline{gap:6px;justify-content:space-between}.transport-button{flex:1;min-width:64px;min-height:54px}.repeat-control{min-width:70px;flex:1}.mode-picker{width:100px;flex:1}.download-control{min-width:68px;flex:1}.control-footline{align-items:flex-start;font-size:10px}.clear-control{font-size:10px}}
+
+/* Déploiement de la version de commande */
