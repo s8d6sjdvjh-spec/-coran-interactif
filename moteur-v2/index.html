@@ -29,28 +29,26 @@
   <p id="surahSubtitle">Choisissez une sourate pour commencer.</p>
 </header>
 
-<section class="toolbar" aria-label="Commandes de lecture">
-  <label class="btn">Sourate
-    <select id="surahSelect" aria-label="Choisir une sourate"></select>
-  </label>
-  <label class="btn">Récitant
-    <select id="reciterSelect">
-      <option value="husary">Al-Husary</option>
-      <option value="alafasy">Al-Afasy</option>
-    </select>
-  </label>
-  <label class="btn">Enchaînement
-    <select id="transitionMode">
-      <option value="pause">Pause pédagogique</option>
-      <option value="fluid">Mode fluide</option>
-    </select>
-  </label>
-  <button class="btn primary" id="playAll">▶ Sourate entière</button>
-  <button class="btn primary" id="playSelected">▶ Lire la sélection</button>
-  <button class="btn" id="repeatButton" aria-label="Répéter la sélection 1 fois. Touchez pour passer à 2 fois.">Répéter ×1</button>
-  <button class="btn" id="stop">■ Arrêter</button>
-  <button class="btn" id="clear">Effacer la sélection</button>
-  <button class="btn primary" id="downloadOffline">⬇ Télécharger hors ligne</button>
+<section class="control-deck" aria-label="Panneau de commande">
+  <div class="control-topline">
+    <button class="nav-surah" id="prevSurah" type="button" aria-label="Sourate précédente">‹</button>
+    <label class="surah-picker"><span>SOURATE</span><select id="surahSelect" aria-label="Choisir une sourate"></select></label>
+    <button class="nav-surah" id="nextSurah" type="button" aria-label="Sourate suivante">›</button>
+    <label class="reciter-picker"><span>RÉCITANT</span><select id="reciterSelect" aria-label="Choisir le récitant">
+      <option value="husary">Al-Husary</option><option value="alafasy">Al-Afasy</option>
+    </select></label>
+  </div>
+  <div class="control-bottomline">
+    <button class="transport-button play-button" id="playAll" type="button"><span class="transport-symbol">▶</span><span>Lire</span></button>
+    <button class="transport-button" id="pausePlayback" type="button" disabled><span class="transport-symbol">Ⅱ</span><span>Pause</span></button>
+    <button class="transport-button stop-button" id="stop" type="button"><span class="transport-symbol">■</span><span>Arrêter</span></button>
+    <button class="repeat-control" id="repeatButton" type="button"><span class="repeat-label">RÉPÉTITION</span><strong>×1</strong></button>
+    <label class="mode-picker"><span>ENCHAÎNEMENT</span><select id="transitionMode">
+      <option value="pause">Pédagogique</option><option value="fluid">Fluide</option>
+    </select></label>
+    <button class="download-control" id="downloadOffline" type="button"><span>↓</span><span>Hors ligne</span></button>
+  </div>
+  <div class="control-footline"><span>La lecture démarre sur la sélection, ou sur la sourate entière si aucun verset n’est sélectionné.</span><button id="clear" type="button" class="clear-control">Effacer la sélection</button></div>
 </section>
 <div class="status" id="offlineStatus" role="status" aria-live="polite">Initialisation du mode hors ligne…</div>
 <div class="status" id="selectionInfo">Aucune sélection</div>
