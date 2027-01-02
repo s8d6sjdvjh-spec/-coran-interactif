@@ -1,4 +1,4 @@
-const RELEASE_VERSION = "3e4d795fac128d66df23a1c0151d29db2f301d0d";
+const RELEASE_VERSION = "20270102-panel-image-restored";
 const PAGE_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-static`;
 const DATA_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-data`;
 const AUDIO_CACHE = "coran-moteur-v2-audio";

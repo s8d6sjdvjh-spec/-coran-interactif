@@ -680,3 +680,12 @@ body.surah-fond-bleu .masthead,body.surah-fond-bleu .page-footer{background-colo
 @media(max-width:370px){
   .reciter-picker select{font-size:14px}
 }
+
+/* Correctif de rendu : image de fond WebP complète et hauteur explicite sur mobile. */
+.control-deck{
+  height:clamp(112px,calc((100vw - 14px)/3),327px)!important;
+  aspect-ratio:auto!important;
+  background-image:url("./assets/panneau-controle-reference.webp")!important;
+  background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;
+}
+@media(min-width:1100px){.control-deck{height:327px!important}}
