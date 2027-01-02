@@ -53,6 +53,7 @@ async function loadSurah(number) {
   const data = await r.json();
   if (!Array.isArray(data.verses) || !data.verses.length) throw new Error("Le fichier de la sourate ne contient pas de versets.");
   surah = Number(number); surahData = data;
+  document.body.classList.toggle("surah-fond-bleu", surah === 100 || surah === 101);
   $("#surahTitle").textContent = `Sourate ${surah} — ${data.name}`;
   $("#surahSubtitle").textContent = `« ${data.title} » · ${data.verses.length} versets`;
   $("#surahArabic").textContent = data.basmala || "";
