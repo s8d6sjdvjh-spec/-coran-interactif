@@ -1,4 +1,4 @@
-const RELEASE_VERSION = "b5acaf26c84df452a6421935c21a8f7e733ceec8";
+const RELEASE_VERSION = "20270102-mosquees-jour-nuit";
 const PAGE_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-static`;
 const DATA_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-data`;
 const AUDIO_CACHE = "coran-moteur-v2-audio";
