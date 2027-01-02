@@ -221,3 +221,129 @@ body.surah-fond-bleu .masthead,body.surah-fond-bleu .page-footer{background-colo
  .repeat-glyph{font-size:25px}
  .play-toggle span{font-size:25px}
 }
+
+
+/* Panneau de contrôle : habillage PNG validé, commandes HTML conservées actives. */
+.control-deck{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  max-width:980px!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:2160 / 725!important;
+  margin:12px auto 13px!important;
+  padding:0!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#0b3153 url("./assets/panneau-controle-reference.png") center / 100% 100% no-repeat!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.control-deck .reciter-heading{display:none!important}
+.control-deck .reciter-select-row{
+  position:absolute!important;
+  z-index:2!important;
+  left:10.5%!important;
+  right:10.5%!important;
+  top:28%!important;
+  height:19%!important;
+  width:auto!important;
+  margin:0!important;
+  padding:0!important;
+}
+.control-deck .reciter-picker{display:block!important;width:100%!important;height:100%!important;margin:0!important}
+.control-deck .reciter-picker select{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0 10% 0 7%!important;
+  border:0!important;
+  border-radius:999px!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  background:transparent!important;
+  color:#fff9e9!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(14px,3.8vw,23px)!important;
+  font-weight:800!important;
+  text-shadow:0 2px 3px #00152d!important;
+  box-shadow:none!important;
+}
+.control-deck .control-row{
+  position:absolute!important;
+  z-index:3!important;
+  left:7.3%!important;
+  right:7.3%!important;
+  top:49%!important;
+  height:39%!important;
+  width:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.control-deck .control-row>*{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:transparent!important;
+  box-shadow:none!important;
+}
+.control-deck .icon-control{
+  flex:initial!important;
+  max-width:none!important;
+  aspect-ratio:auto!important;
+  transform:none!important;
+}
+.control-deck .icon-control>*{visibility:hidden!important}
+.control-deck #repeatButton strong{
+  visibility:visible!important;
+  position:absolute!important;
+  top:3%!important;
+  right:5%!important;
+  display:grid!important;
+  place-items:center!important;
+  min-width:clamp(20px,4.2vw,34px)!important;
+  height:clamp(20px,4.2vw,34px)!important;
+  padding:0 4px!important;
+  border:1.5px solid #ffe6a4!important;
+  border-radius:50%!important;
+  background:linear-gradient(145deg,#f5d889,#d8a947)!important;
+  color:#163354!important;
+  font-size:clamp(11px,2.1vw,16px)!important;
+  line-height:1!important;
+  box-shadow:0 2px 6px #00152d99!important;
+}
+.control-deck .transition-wrap{position:relative!important;min-width:0!important;max-width:none!important;flex:initial!important}
+.control-deck .transition-menu{
+  color:#fff0c8!important;
+  background:rgba(9,37,67,.97)!important;
+  z-index:30!important;
+}
+@media(max-width:600px){
+  .control-deck{width:100%!important;aspect-ratio:2160 / 725!important;margin:10px auto 12px!important}
+  .control-deck .reciter-picker select{font-size:clamp(13px,3.8vw,18px)!important}
+}

@@ -1,4 +1,4 @@
-const RELEASE_VERSION = "d6e0ed0528e969c6680aa94bb1f2eb15aaa14afa";
+const RELEASE_VERSION = "20270102-panneau-graphique-integre";
 const PAGE_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-static`;
 const DATA_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-data`;
 const AUDIO_CACHE = "coran-moteur-v2-audio";
