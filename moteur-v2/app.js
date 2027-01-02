@@ -98,11 +98,15 @@ function prepareMosqueArtwork() {
   return mosqueArtworkPromise;
 }
 async function applyMosqueArtwork() {
-  if (surah !== 100 && surah !== 101) return;
+  const masthead = document.querySelector(".masthead");
+  const footer = document.querySelector(".page-footer");
+  if (surah !== 100 && surah !== 101) {
+    if (masthead) masthead.style.backgroundImage = "";
+    if (footer) footer.style.backgroundImage = "";
+    return;
+  }
   try {
     const art = await prepareMosqueArtwork();
-    const masthead = document.querySelector(".masthead");
-    const footer = document.querySelector(".page-footer");
     if (masthead) masthead.style.backgroundImage = `url("${art.day}")`;
     if (footer) footer.style.backgroundImage = `url("${art.night}")`;
   } catch (error) {

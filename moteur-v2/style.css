@@ -82,7 +82,7 @@ select option{color:#17243a}
 /* Nouvelle composition architecturale Nasride */
 body{background:#07162d;color:#fff}
 .wrap{max-width:1100px;padding:0 12px 0}
-.masthead{position:relative;min-height:clamp(190px,42vw,360px);margin:0 auto 12px;background:transparent;border:1px solid #d6ad5b;border-top:0;border-radius:0 0 24px 24px;overflow:hidden;box-shadow:0 8px 26px #0006}
+.masthead{position:relative;min-height:clamp(190px,42vw,360px);margin:0 auto 12px;background:#0d3156 url("./assets/masthead-nasride.svg") center/cover no-repeat;border:1px solid #d6ad5b;border-top:0;border-radius:0 0 24px 24px;overflow:hidden;box-shadow:0 8px 26px #0006}
 .masthead:after{content:"";position:absolute;inset:8px;border:1px solid #e8c878;border-radius:0 0 18px 18px;pointer-events:none}
 .masthead-plaque{position:absolute;z-index:1;top:17%;min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 18px;background:linear-gradient(145deg,#fff8e6,#e7d2a4);border:3px solid #c99a42;border-radius:22px;color:#10294b;box-shadow:0 3px 0 #805a25,0 8px 16px #00152d80,inset 0 2px 3px #fff}
 .juz-plaque{left:5%;min-width:120px;font-family:Georgia,serif;font-size:clamp(19px,4vw,30px)}
@@ -124,7 +124,7 @@ body{background:#07162d;color:#fff}
 #selectionInfo{color:#fff}
 .grid{margin:10px auto 16px}
 .help{margin:12px 3px 18px}
-.page-footer{height:clamp(220px,48vw,420px);margin:12px -12px 0;background:transparent;border-top:1px solid #d9b765;position:relative}
+.page-footer{height:clamp(220px,48vw,420px);margin:12px -12px 0;background:#07162d url("./assets/footer-nuit-nasride.svg") center/cover no-repeat;border-top:1px solid #d9b765;position:relative}
 .page-footer:before{content:"";position:absolute;inset:8px 8px 0;border:1px solid #d9b765;border-bottom:0;border-radius:18px 18px 0 0;pointer-events:none}
 @media(max-width:390px){.wrap{padding-left:7px;padding-right:7px}.masthead{min-height:190px}.masthead-plaque{top:18%;padding:8px 10px}.juz-plaque{min-width:102px;left:4%}.surah-plaque{right:4%;min-width:150px}.reciter-row{padding:0 5px 9px;gap:8px}.reciter-picker{gap:8px}.reciter-picker>span{font-size:9px;letter-spacing:1.2px}.reciter-picker select{min-height:44px;font-size:15px}.control-deck{padding:9px}.control-row{gap:4px;padding-top:10px}.icon-control{min-height:49px;border-radius:13px}.play-toggle{max-width:62px;border-width:2px}.repeat-glyph{font-size:25px}.repeat-control strong{min-width:23px;height:23px;font-size:14px}.stop-control{font-size:24px}.transition-menu{width:220px}.page-footer{margin-left:-7px;margin-right:-7px}}
 
@@ -141,3 +141,5 @@ body.surah-fond-bleu{background-color:#07162d;background-image:url("./assets/B35
 /* Mosquées détourées : transparence réelle, fond géométrique visible derrière. */
 .masthead{background-repeat:no-repeat;background-position:center bottom;background-size:100% 100%}
 .page-footer{background-repeat:no-repeat;background-position:center bottom;background-size:100% 100%}
+
+body.surah-fond-bleu .masthead,body.surah-fond-bleu .page-footer{background-color:transparent;background-image:none}
