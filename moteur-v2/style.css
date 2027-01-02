@@ -223,127 +223,125 @@ body.surah-fond-bleu .masthead,body.surah-fond-bleu .page-footer{background-colo
 }
 
 
-/* Panneau de contrôle : habillage PNG validé, commandes HTML conservées actives. */
+
+/* Panneau de contrôle — verre neutre adaptatif (Liquid Glass).
+   Aucune teinte bleue/verte/rouge n'est imposée : le verre révèle le fond derrière lui. */
 .control-deck{
-  position:relative!important;
-  display:block!important;
-  width:100%!important;
-  max-width:980px!important;
-  height:auto!important;
-  min-height:0!important;
-  aspect-ratio:2160 / 725!important;
-  margin:12px auto 13px!important;
-  padding:0!important;
-  overflow:visible!important;
-  border:0!important;
-  border-radius:0!important;
-  background:#0b3153 url("./assets/panneau-controle-reference.png") center / 100% 100% no-repeat!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  max-width:980px;
+  margin:12px auto 13px;
+  padding:13px 15px 14px;
+  overflow:visible;
+  border:1px solid rgba(255,235,190,.58);
+  border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.075) 48%,rgba(255,255,255,.13));
+  box-shadow:0 12px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
 }
-.control-deck .reciter-heading{display:none!important}
-.control-deck .reciter-select-row{
-  position:absolute!important;
-  z-index:2!important;
-  left:10.5%!important;
-  right:10.5%!important;
-  top:28%!important;
-  height:19%!important;
-  width:auto!important;
-  margin:0!important;
-  padding:0!important;
+.control-deck:before{
+  content:"";
+  position:absolute;
+  inset:1px;
+  z-index:-1;
+  border-radius:23px;
+  background:linear-gradient(118deg,rgba(255,255,255,.16),transparent 36%,rgba(255,255,255,.06) 72%,rgba(255,255,255,.13));
+  pointer-events:none;
 }
-.control-deck .reciter-picker{display:block!important;width:100%!important;height:100%!important;margin:0!important}
-.control-deck .reciter-picker select{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  min-height:0!important;
-  max-width:none!important;
-  margin:0!important;
-  padding:0 10% 0 7%!important;
-  border:0!important;
-  border-radius:999px!important;
-  appearance:none!important;
-  -webkit-appearance:none!important;
-  background:transparent!important;
-  color:#fff9e9!important;
-  font-family:Georgia,"Times New Roman",serif!important;
-  font-size:clamp(14px,3.8vw,23px)!important;
-  font-weight:800!important;
-  text-shadow:0 2px 3px #00152d!important;
-  box-shadow:none!important;
+.reciter-row{display:block;padding:0 5px 11px;border:0}
+.reciter-heading{display:flex;align-items:center;justify-content:center;gap:11px;margin:0 auto 9px;color:#ffe4a6}
+.reciter-rule{height:1px;flex:1;max-width:180px;background:linear-gradient(90deg,transparent,rgba(255,226,164,.92))}
+.reciter-rule:last-child{transform:scaleX(-1)}
+.reciter-ornament{font-size:23px;line-height:1;color:#ffe4a6;text-shadow:0 1px 5px rgba(0,0,0,.45)}
+.reciter-caption{font-size:11px;letter-spacing:2.7px;font-weight:850;white-space:nowrap;color:#fff0c8;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.reciter-select-row{width:100%}
+.reciter-picker{display:block;width:100%;margin:0}
+.reciter-picker select{
+  width:100%;max-width:none;min-height:48px;padding:8px 18px;
+  border:1px solid rgba(255,239,199,.72);border-radius:999px;
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.075));
+  color:#fffaf0;font-size:clamp(16px,3.8vw,21px);font-weight:750;
+  text-shadow:0 1px 3px rgba(0,0,0,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -5px 10px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.14);
+  -webkit-backdrop-filter:blur(14px) saturate(145%);
+  backdrop-filter:blur(14px) saturate(145%);
 }
-.control-deck .control-row{
-  position:absolute!important;
-  z-index:3!important;
-  left:7.3%!important;
-  right:7.3%!important;
-  top:49%!important;
-  height:39%!important;
-  width:auto!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:0!important;
-  display:grid!important;
-  grid-template-columns:repeat(6,minmax(0,1fr))!important;
-  align-items:stretch!important;
-  gap:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
+.reciter-picker select option{color:#17243a}
+.control-row{
+  display:grid;
+  grid-template-columns:1.04fr 1.18fr 1fr 1fr 1fr 1.04fr;
+  align-items:center;
+  gap:clamp(5px,1.5vw,12px);
+  width:100%;
+  padding:9px 1px 1px;
+  border-top:1px solid rgba(255,229,178,.3);
 }
-.control-deck .control-row>*{
-  position:relative!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:100%!important;
-  height:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  color:transparent!important;
-  box-shadow:none!important;
+.control-row>.icon-control,.control-row>.transition-wrap{width:100%;min-width:0;height:clamp(49px,13vw,72px);max-width:none}
+.icon-control{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  min-width:0;min-height:0;
+  padding:0;
+  border:1px solid rgba(255,239,198,.78);
+  border-radius:50%;
+  background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.075) 52%,rgba(255,255,255,.17));
+  color:#ffe8b0;
+  text-shadow:0 1px 4px rgba(0,0,0,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -5px 9px rgba(0,0,0,.16),0 4px 9px rgba(0,0,0,.22);
+  -webkit-backdrop-filter:blur(13px) saturate(150%);
+  backdrop-filter:blur(13px) saturate(150%);
+  cursor:pointer;
+  transition:background .18s ease,box-shadow .18s ease,transform .18s ease;
 }
-.control-deck .icon-control{
-  flex:initial!important;
-  max-width:none!important;
-  aspect-ratio:auto!important;
-  transform:none!important;
+.icon-control:active{transform:translateY(1px);background:rgba(255,255,255,.24)}
+.icon-control:focus-visible{outline:2px solid #fff0bd;outline-offset:3px}
+.icon-control svg{width:clamp(23px,5.2vw,35px);height:clamp(23px,5.2vw,35px);fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.repeat-control{aspect-ratio:1;justify-self:center}
+.repeat-glyph{font-size:clamp(25px,5.5vw,38px);line-height:1}
+.repeat-control strong{
+  position:absolute;top:-3px;right:-3px;
+  display:grid;place-items:center;min-width:clamp(21px,5vw,29px);height:clamp(21px,5vw,29px);padding:0 4px;
+  border:1px solid rgba(255,239,193,.95);border-radius:50%;
+  background:linear-gradient(145deg,#ffe6a5,#c99b45);color:#18314c;
+  font-size:clamp(11px,2.7vw,15px);line-height:1;
+  box-shadow:0 2px 5px rgba(0,0,0,.28);
 }
-.control-deck .icon-control>*{visibility:hidden!important}
-.control-deck #repeatButton strong{
-  visibility:visible!important;
-  position:absolute!important;
-  top:3%!important;
-  right:5%!important;
-  display:grid!important;
-  place-items:center!important;
-  min-width:clamp(20px,4.2vw,34px)!important;
-  height:clamp(20px,4.2vw,34px)!important;
-  padding:0 4px!important;
-  border:1.5px solid #ffe6a4!important;
-  border-radius:50%!important;
-  background:linear-gradient(145deg,#f5d889,#d8a947)!important;
-  color:#163354!important;
-  font-size:clamp(11px,2.1vw,16px)!important;
-  line-height:1!important;
-  box-shadow:0 2px 6px #00152d99!important;
+.play-toggle{aspect-ratio:1;justify-self:center;border-width:1.5px}
+.play-toggle span{font-size:clamp(25px,5.8vw,40px);line-height:1}
+.play-toggle .pause-glyph{letter-spacing:-3px}
+.stop-control,.clear-icon,.download-icon{aspect-ratio:1;justify-self:center;font-size:clamp(23px,5vw,35px)}
+.transition-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:initial}
+.transition-control{width:100%;height:100%;aspect-ratio:1}
+.transition-control svg{width:clamp(24px,5vw,35px);height:clamp(24px,5vw,35px)}
+.transition-menu{
+  position:absolute;z-index:40;top:calc(100% + 10px);left:50%;transform:translateX(-50%);
+  width:min(245px,78vw);padding:6px;
+  border:1px solid rgba(255,231,184,.75);border-radius:14px;
+  background:rgba(25,34,48,.84);color:#fff3d4;
+  box-shadow:0 10px 24px rgba(0,0,0,.3);
+  -webkit-backdrop-filter:blur(20px) saturate(135%);
+  backdrop-filter:blur(20px) saturate(135%);
 }
-.control-deck .transition-wrap{position:relative!important;min-width:0!important;max-width:none!important;flex:initial!important}
-.control-deck .transition-menu{
-  color:#fff0c8!important;
-  background:rgba(9,37,67,.97)!important;
-  z-index:30!important;
-}
+.transition-menu[hidden]{display:none}
+.transition-menu button{display:block;width:100%;padding:11px 10px;border:0;border-radius:9px;background:transparent;color:#fff3d4;text-align:left;font-size:13px;font-weight:700}
+.transition-menu button[aria-pressed="true"]{background:rgba(255,255,255,.16);outline:1px solid rgba(255,231,184,.55)}
 @media(max-width:600px){
-  .control-deck{width:100%!important;aspect-ratio:2160 / 725!important;margin:10px auto 12px!important}
-  .control-deck .reciter-picker select{font-size:clamp(13px,3.8vw,18px)!important}
+  .control-deck{padding:11px 10px 12px;border-radius:21px}
+  .control-deck:before{border-radius:20px}
+  .reciter-row{padding:0 3px 9px}
+  .reciter-heading{gap:8px;margin-bottom:8px}
+  .reciter-caption{font-size:10px;letter-spacing:2.2px}
+  .reciter-ornament{font-size:21px}
+  .reciter-picker select{min-height:44px;font-size:17px}
+  .control-row{gap:clamp(4px,1.35vw,8px);padding-top:8px}
+  .control-row>.icon-control,.control-row>.transition-wrap{height:clamp(45px,12.5vw,61px)}
+}
+@media(max-width:360px){
+  .control-deck{padding-left:8px;padding-right:8px}
+  .control-row{gap:4px}
+  .control-row>.icon-control,.control-row>.transition-wrap{height:44px}
+  .icon-control svg{width:22px;height:22px}
+  .repeat-glyph{font-size:23px}
 }
