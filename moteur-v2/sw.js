@@ -1,4 +1,4 @@
-const RELEASE_VERSION = "20270102-fond-bleu-100-101";
+const RELEASE_VERSION = "4bd41bbfc775f46b629fe7ce25296e2bbdb61294";
 const PAGE_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-static`;
 const DATA_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-data`;
 const AUDIO_CACHE = "coran-moteur-v2-audio";
