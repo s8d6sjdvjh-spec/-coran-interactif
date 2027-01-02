@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101c35">
-<meta name="app-version" content="403e1fea3ad42acd820ea05a69c960b8e8af5072">
+<meta name="app-version" content="20270102-panneau-verre-bleu-or">
 <title>Coran interactif</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="./style.css">
@@ -29,14 +29,14 @@
   <div class="sr-only"><div id="surahArabic" lang="ar" dir="rtl"></div><h1 id="surahTitle">Coran interactif</h1><p id="surahSubtitle"></p></div>
 </header>
 <section class="control-deck" aria-label="Panneau de commande">
-  <div class="reciter-row"><span class="reciter-ornament" aria-hidden="true">✿</span><label class="reciter-picker"><span>RÉCITANT</span><select id="reciterSelect" aria-label="Choisir le récitant"><option value="husary">Al-Husary</option><option value="alafasy">Al-Afasy</option></select></label></div>
+  <div class="reciter-heading" aria-hidden="true"><span class="reciter-rule"></span><span class="reciter-ornament">✿</span><span class="reciter-caption">RÉCITANT</span><span class="reciter-rule"></span></div><div class="reciter-select-row"><label class="reciter-picker"><span class="sr-only">Récitant</span><select id="reciterSelect" aria-label="Choisir le récitant"><option value="husary">Al-Husary</option><option value="alafasy">Al-Afasy</option></select></label></div>
   <div class="control-row">
     <button class="icon-control repeat-control" id="repeatButton" type="button" aria-label="Répéter 1 fois"><span class="repeat-glyph" aria-hidden="true">⟳</span><strong>1</strong></button>
     <button class="icon-control play-toggle" id="playToggle" type="button" aria-label="Lire"><span class="play-glyph" aria-hidden="true">▶</span><span class="pause-glyph" aria-hidden="true">Ⅱ</span></button>
     <button class="icon-control stop-control" id="stop" type="button" aria-label="Arrêter"><span aria-hidden="true">■</span></button>
     <div class="transition-wrap"><button class="icon-control transition-control" id="transitionToggle" type="button" aria-label="Réglage de l’enchaînement" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 29 13 34a8 8 0 0 1-11-11l9-9a8 8 0 0 1 11 0M30 19l5-5a8 8 0 0 1 11 11l-9 9a8 8 0 0 1-11 0M16 32l16-16"/></svg></button><div class="transition-menu" id="transitionMenu" hidden><button type="button" data-transition="pause">Enchaînement avec pause</button><button type="button" data-transition="fluid">Enchaînement fluide</button></div></div>
-    <button class="icon-control clear-icon" id="clear" type="button" aria-label="Effacer la sélection"><span aria-hidden="true">▤</span></button>
-    <button class="icon-control download-icon" id="downloadOffline" type="button" aria-label="Télécharger pour une utilisation hors ligne"><span aria-hidden="true">☁↓</span></button>
+    <button class="icon-control clear-icon" id="clear" type="button" aria-label="Effacer la sélection"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 13h28M18 13V8h12v5M15 17l2 23h14l2-23M20 20v15M28 20v15"/></svg></button>
+    <button class="icon-control download-icon" id="downloadOffline" type="button" aria-label="Télécharger pour une utilisation hors ligne"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 34a9 9 0 0 1-1-18 13 13 0 0 1 25 3 8 8 0 0 1-1 15H13ZM24 20v19m-8-8 8 8 8-8"/></svg></button>
   </div>
 </section>
 <div class="status" id="offlineStatus" role="status" aria-live="polite">Initialisation du mode hors ligne…</div><div class="status" id="selectionInfo">Aucune sélection</div><div class="status" id="status">Touchez une vignette pour définir ou ajuster une plage continue. Aucun verset intermédiaire ne peut être omis.</div>

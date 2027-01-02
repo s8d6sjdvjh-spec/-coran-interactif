@@ -1,4 +1,4 @@
-const RELEASE_VERSION = "403e1fea3ad42acd820ea05a69c960b8e8af5072";
+const RELEASE_VERSION = "20270102-panneau-verre-bleu-or";
 const PAGE_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-static`;
 const DATA_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-data`;
 const AUDIO_CACHE = "coran-moteur-v2-audio";
