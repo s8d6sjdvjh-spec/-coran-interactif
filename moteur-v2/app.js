@@ -76,6 +76,7 @@ function prepareMosqueArtwork() {
               }
             }
           }
+          ctx.putImageData(frame, 0, 0);
           if (maxX <= minX || maxY <= minY) throw new Error("Détourage de la mosquée impossible.");
           const trimmed = document.createElement("canvas");
           trimmed.width = maxX - minX + 1;
