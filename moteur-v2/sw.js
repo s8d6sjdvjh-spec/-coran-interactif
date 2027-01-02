@@ -1,4 +1,4 @@
-const RELEASE_VERSION = "20270102-panneau-segmente-final";
+const RELEASE_VERSION = "c9a407f4ddaa64dd85026ad84755681bc7fb6c88";
 const PAGE_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-static`;
 const DATA_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-data`;
 const AUDIO_CACHE = "coran-moteur-v2-audio";
