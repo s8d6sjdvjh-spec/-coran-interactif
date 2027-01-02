@@ -43,6 +43,72 @@ async function initCatalogue() {
   if (!first) throw new Error("Aucune sourate n’est inscrite au catalogue.");
   await loadSurah(first.number);
 }
+
+/* Détourage des deux mosquées : suppression du damier clair imprimé dans le PNG.
+   Les deux découpes restent transparentes afin de laisser apparaître le fond bleu du site. */
+let mosqueArtworkPromise = null;
+function prepareMosqueArtwork() {
+  if (mosqueArtworkPromise) return mosqueArtworkPromise;
+  mosqueArtworkPromise = new Promise((resolve, reject) => {
+    const source = new Image();
+    source.onload = () => {
+      try {
+        const makeCutout = (top, height) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = source.naturalWidth;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          ctx.drawImage(source, 0, top, source.naturalWidth, height, 0, 0, canvas.width, canvas.height);
+          const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const px = frame.data;
+          let minX = canvas.width, minY = canvas.height, maxX = 0, maxY = 0;
+          for (let y = 0; y < canvas.height; y++) {
+            for (let x = 0; x < canvas.width; x++) {
+              const i = (y * canvas.width + x) * 4;
+              const r = px[i], g = px[i + 1], b = px[i + 2];
+              const hi = Math.max(r, g, b), lo = Math.min(r, g, b);
+              // Le damier source est neutre (blanc/gris clair), contrairement aux pierres dorées.
+              if (hi - lo < 13 && lo > 182) {
+                px[i + 3] = 0;
+              } else if (px[i + 3] > 0) {
+                minX = Math.min(minX, x); minY = Math.min(minY, y);
+                maxX = Math.max(maxX, x); maxY = Math.max(maxY, y);
+              }
+            }
+          }
+          if (maxX <= minX || maxY <= minY) throw new Error("Détourage de la mosquée impossible.");
+          const trimmed = document.createElement("canvas");
+          trimmed.width = maxX - minX + 1;
+          trimmed.height = maxY - minY + 1;
+          trimmed.getContext("2d").putImageData(
+            ctx.getImageData(minX, minY, trimmed.width, trimmed.height), 0, 0
+          );
+          return trimmed.toDataURL("image/png");
+        };
+        resolve({
+          day: makeCutout(190, 570),
+          night: makeCutout(820, 600)
+        });
+      } catch (error) { reject(error); }
+    };
+    source.onerror = () => reject(new Error("Illustration des mosquées introuvable."));
+    source.src = "./assets/Ajout%20des%20mosque%CC%81es%20jour%20et%20nuit.png";
+  });
+  return mosqueArtworkPromise;
+}
+async function applyMosqueArtwork() {
+  if (surah !== 100 && surah !== 101) return;
+  try {
+    const art = await prepareMosqueArtwork();
+    const masthead = document.querySelector(".masthead");
+    const footer = document.querySelector(".page-footer");
+    if (masthead) masthead.style.backgroundImage = `url("${art.day}")`;
+    if (footer) footer.style.backgroundImage = `url("${art.night}")`;
+  } catch (error) {
+    setStatus("Les illustrations architecturales n’ont pas pu être préparées : " + error.message);
+  }
+}
+
 async function loadSurah(number) {
   stopAudio();
   selected.clear(); anchor = null;
@@ -54,6 +120,7 @@ async function loadSurah(number) {
   if (!Array.isArray(data.verses) || !data.verses.length) throw new Error("Le fichier de la sourate ne contient pas de versets.");
   surah = Number(number); surahData = data;
   document.body.classList.toggle("surah-fond-bleu", surah === 100 || surah === 101);
+  await applyMosqueArtwork();
   $("#surahTitle").textContent = `Sourate ${surah} — ${data.name}`;
   $("#surahSubtitle").textContent = `« ${data.title} » · ${data.verses.length} versets`;
   $("#surahArabic").textContent = data.basmala || "";

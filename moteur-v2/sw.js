@@ -1,4 +1,4 @@
-const RELEASE_VERSION = "e9fc6b92fd1755ebf68a92c26ad29ebc1914e211";
+const RELEASE_VERSION = "20270102-mosquees-detoupees-transparentes";
 const PAGE_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-static`;
 const DATA_CACHE = `coran-moteur-v2-${RELEASE_VERSION}-data`;
 const AUDIO_CACHE = "coran-moteur-v2-audio";
